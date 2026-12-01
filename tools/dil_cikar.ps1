@@ -49,7 +49,22 @@ $dilKlasor = Join-Path $kok "dil"
 New-Item -ItemType Directory -Force $dilKlasor | Out-Null
 [IO.File]::WriteAllText((Join-Path $dilKlasor "en.txt"), "# $((Split-Path $kok -Leaf)) - English (araclar/dil_cikar.ps1 ile uretilir, elle duzenlemeyin)`n" + ($satirlar -join "`n") + "`n", $utf8)
 # Ayarlar icin hazir "Dil / Language" satiri: qrc:/qml/DilSatiri.qml (main.qml ile ayni klasorde gorunur)
+# Arapca (istege bagli): kutuphane/dil/sozluk_ar/*.txt "Turkce ¦ العربية"; eslesen varsa dil/ar.txt uretilir
+$arSozluk = @{}
+foreach ($sf in (Get-ChildItem (Join-Path $PSScriptRoot "..\apps\kutuphane\dil\sozluk_ar") -Filter *.txt -ErrorAction SilentlyContinue)) {
+    foreach ($s in [IO.File]::ReadAllLines($sf.FullName, [Text.Encoding]::UTF8)) {
+        if ($s -eq "" -or $s.StartsWith("#")) { continue }
+        $k = $s.IndexOf($ayirac); if ($k -lt 0) { continue }
+        $arSozluk[$s.Substring(0, $k)] = $s.Substring($k + $ayirac.Length)
+    }
+}
+$arSatir = New-Object System.Collections.Generic.List[string]
+foreach ($m in ($metinler | Sort-Object)) { if ($arSozluk.ContainsKey($m)) { $arSatir.Add("$m`t$($arSozluk[$m])") } }
+$arDosya = Join-Path $dilKlasor "ar.txt"
+if ($arSatir.Count -gt 0) { [IO.File]::WriteAllText($arDosya, "# $((Split-Path $kok -Leaf)) - Arabic (araclar/dil_cikar.ps1 ile uretilir, elle duzenlemeyin)`n" + ($arSatir -join "`n") + "`n", $utf8) }
+elseif (Test-Path $arDosya) { Remove-Item $arDosya }
+$arQrc = if ($arSatir.Count -gt 0) { "`n        <file>ar.txt</file>" } else { "" }
 Copy-Item (Join-Path $PSScriptRoot "..\apps\kutuphane\dil\DilSatiri.qml") (Join-Path $dilKlasor "DilSatiri.qml") -Force
-[IO.File]::WriteAllText((Join-Path $dilKlasor "dil.qrc"), "<RCC>`n    <qresource prefix=`"/dil`">`n        <file>en.txt</file>`n    </qresource>`n    <qresource prefix=`"/qml`">`n        <file>DilSatiri.qml</file>`n    </qresource>`n</RCC>`n", $utf8)
+[IO.File]::WriteAllText((Join-Path $dilKlasor "dil.qrc"), "<RCC>`n    <qresource prefix=`"/dil`">`n        <file>en.txt</file>$arQrc`n    </qresource>`n    <qresource prefix=`"/qml`">`n        <file>DilSatiri.qml</file>`n    </qresource>`n</RCC>`n", $utf8)
 if ($EksikDosya) { [IO.File]::WriteAllText($EksikDosya, ($eksik -join "`n") + "`n", $utf8) }
-"$((Split-Path $kok -Leaf)): $($metinler.Count) metin, $($satirlar.Count) cevrili, $($eksik.Count) eksik"
+"$((Split-Path $kok -Leaf)): $($metinler.Count) metin, $($satirlar.Count) cevrili, $($eksik.Count) eksik" + $(if ($arSatir.Count) { ", arapca $($arSatir.Count)" } else { "" })

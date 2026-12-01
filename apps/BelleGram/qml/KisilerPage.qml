@@ -36,7 +36,7 @@ Rectangle {
         var q = sorgu.toLowerCase().replace(/^\s+|\s+$/g, "");
         var eklenen = {};
         if (q === "" && kip !== "ara") {
-            sonucModel.append({ sid: tg.kayitliSohbet(), ad: qsTr("Kayıtlı Mesajlar"), alt: qsTr("kendinize not"), tur: "kisi", bolum: "" });
+            sonucModel.append({ sid: tg.kayitliSohbet(), ad: qsTr("Kayıtlı Mesajlar"), alt: qsTr("kendinize not"), tur: "kisi", bolum: "", foto: "" });
             eklenen[tg.kayitliSohbet()] = true;
         }
         // sohbetler (ara / ilet)
@@ -47,7 +47,7 @@ Rectangle {
                 if (eklenen[s.sid] || !uyar(s.ad, q)) continue;
                 if (kip === "ilet" && s.tur === "kanal") continue;
                 eklenen[s.sid] = true;
-                sonucModel.append({ sid: s.sid, ad: s.ad, alt: s.tur === "kisi" ? "" : (s.tur === "grup" ? qsTr("grup") : qsTr("kanal")), tur: s.tur, bolum: qsTr("Sohbetler") });
+                sonucModel.append({ sid: s.sid, ad: s.ad, alt: s.tur === "kisi" ? "" : (s.tur === "grup" ? qsTr("grup") : qsTr("kanal")), tur: s.tur, bolum: qsTr("Sohbetler"), foto: s.foto || "" });
                 n++;
             }
         }
@@ -56,14 +56,14 @@ Rectangle {
         for (var j = 0; j < k.length; j++) {
             if (eklenen[k[j].id] || !uyar(k[j].ad + " " + k[j].alt, q)) continue;
             eklenen[k[j].id] = true;
-            sonucModel.append({ sid: k[j].id, ad: k[j].ad, alt: k[j].alt, tur: k[j].tur === "bot" ? "kisi" : k[j].tur, bolum: qsTr("Kişiler") });
+            sonucModel.append({ sid: k[j].id, ad: k[j].ad, alt: k[j].alt, tur: k[j].tur === "bot" ? "kisi" : k[j].tur, bolum: qsTr("Kişiler"), foto: k[j].foto || "" });
         }
         // genel arama
         var g = genel;
         for (var m = 0; m < g.length; m++) {
             if (eklenen[g[m].id]) continue;
             eklenen[g[m].id] = true;
-            sonucModel.append({ sid: g[m].id, ad: g[m].ad, alt: g[m].alt || "", tur: g[m].tur === "bot" ? "kisi" : g[m].tur, bolum: qsTr("Genel arama") });
+            sonucModel.append({ sid: g[m].id, ad: g[m].ad, alt: g[m].alt || "", tur: g[m].tur === "bot" ? "kisi" : g[m].tur, bolum: qsTr("Genel arama"), foto: g[m].foto || "" });
         }
     }
     function sec(i) {
@@ -141,6 +141,7 @@ Rectangle {
                 anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
                 name: ad
                 key: sid
+                foto: model.foto
                 size: 54
             }
             Column {

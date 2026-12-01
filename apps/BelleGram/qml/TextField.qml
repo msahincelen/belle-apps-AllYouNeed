@@ -39,6 +39,7 @@ Rectangle {
         selectByMouse: true
         selectionColor: app.brand
         onAccepted: { cihaz.girisiTamamla(); root.accepted(); }
+        Keys.onSelectPressed: { cihaz.girisiTamamla(); root.accepted(); event.accepted = true; }
         Keys.onPressed: {
             var ctrlBasili = (event.modifiers & Qt.ControlModifier) !== 0;
             var kod = event.text && event.text.length === 1 ? event.text.charCodeAt(0) : 0;

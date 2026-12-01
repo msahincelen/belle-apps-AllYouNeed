@@ -62,9 +62,32 @@ QString Dil::ayarDosyasi()
 #endif
 }
 
+static QString arYolu(const QString &enYolu)
+{
+    QString a = enYolu;
+    a.replace(QString("en.txt"), QString("ar.txt"));
+    return a;
+}
+
 QString Dil::otomatikKod()
 {
-    return QLocale::system().language() == QLocale::Turkish ? QString("tr") : QString("en");
+    const QLocale::Language l = QLocale::system().language();
+    if (l == QLocale::Turkish) return QString("tr");
+    if (l == QLocale::Arabic && s_tek && s_tek->arapcaVar()) return QString("ar");
+    return QString("en");
+}
+
+// secimden bu oturumda kullanilacak dil (Arapca sozlugu olmayan uygulamada "ar" -> "en")
+QString Dil::hedefKod(const QString &secim)
+{
+    if (secim == "auto") return otomatikKod();
+    if (secim == "ar" && !(s_tek && s_tek->arapcaVar())) return QString("en");
+    return secim;
+}
+
+bool Dil::arapcaVar() const
+{
+    return !m_arSozluk.isEmpty() && QFile::exists(m_arSozluk);
 }
 
 Dil *Dil::kur(QCoreApplication *app, const QString &sozluk)
@@ -74,11 +97,15 @@ Dil *Dil::kur(QCoreApplication *app, const QString &sozluk)
     s_tek = d;
     QSettings s(ayarDosyasi(), QSettings::IniFormat);
     d->m_secim = s.value("dil", "auto").toString();
-    if (d->m_secim != "tr" && d->m_secim != "en") d->m_secim = "auto";
-    d->m_kod = d->m_secim == "auto" ? otomatikKod() : d->m_secim;
-    if (d->m_kod == "en") {
+    if (d->m_secim != "tr" && d->m_secim != "en" && d->m_secim != "ar") d->m_secim = "auto";
+    d->m_arSozluk = arYolu(sozluk);
+    d->m_kod = hedefKod(d->m_secim);
+    if (d->m_kod == "en" || d->m_kod == "ar") {
+        // Arapca: once Ingilizce, ustune Arapca (Arapcasi olmayan metin Ingilizce gorunur)
         d->m_cev = new SozlukCevirmen(d);
-        if (d->m_cev->yukle(sozluk)) app->installTranslator(d->m_cev);
+        bool ok = d->m_cev->yukle(sozluk);
+        if (d->m_kod == "ar") ok = d->m_cev->yukle(d->m_arSozluk) || ok;
+        if (ok) app->installTranslator(d->m_cev);
         else { delete d->m_cev; d->m_cev = 0; }
     }
     return d;
@@ -100,13 +127,12 @@ QString Dil::t(const char *utf8)
 
 bool Dil::yenidenBaslat() const
 {
-    const QString hedef = m_secim == "auto" ? otomatikKod() : m_secim;
-    return hedef != m_kod;
+    return hedefKod(m_secim) != m_kod;
 }
 
 void Dil::sec(const QString &secim)
 {
-    const QString v = (secim == "tr" || secim == "en") ? secim : QString("auto");
+    const QString v = (secim == "tr" || secim == "en" || secim == "ar") ? secim : QString("auto");
     if (v == m_secim) return;
     QDir().mkpath(QFileInfo(ayarDosyasi()).absolutePath());
     QSettings s(ayarDosyasi(), QSettings::IniFormat);

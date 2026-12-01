@@ -54,6 +54,8 @@ Rectangle {
         }
         Keys.onReturnPressed: if (currentIndex >= 0) { var o = sohbetModel.get(currentIndex); app.sohbetAc(o.sid, o.ad, o.tur); }
         Keys.onEnterPressed: if (currentIndex >= 0) { var o = sohbetModel.get(currentIndex); app.sohbetAc(o.sid, o.ad, o.tur); }
+        // orta (yon) tusu: Enter gibi
+        Keys.onSelectPressed: if (currentIndex >= 0) { var o = sohbetModel.get(currentIndex); app.sohbetAc(o.sid, o.ad, o.tur); }
 
         delegate: Rectangle {
             width: liste.width
@@ -65,6 +67,7 @@ Rectangle {
                 anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
                 name: ad
                 key: sid
+                foto: model.foto
                 size: 60
             }
             Text {

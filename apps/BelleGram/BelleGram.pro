@@ -34,7 +34,7 @@ symbian {
     TARGET.EPOCHEAPSIZE = 0x100000 0x4000000
     TARGET.EPOCSTACKSIZE = 0x14000
     ICON = BelleGram.svg
-    VERSION = 0.3.1
+    VERSION = 0.3.2
     DEPLOYMENT.display_name = BelleGram
     vendorinfo = "%{\"BelleGram\"}" ":\"BelleGram\""
     my_deployment.pkg_prerules += vendorinfo

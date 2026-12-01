@@ -10,6 +10,7 @@ Rectangle {
     property string avatarName: ""
     property string avatarKey: avatarName
     property string avatarPeer: ""
+    property string avatarFoto: ""
     property bool busy: false
     default property alias actions: actionRow.children
     signal back
@@ -34,6 +35,7 @@ Rectangle {
             name: root.avatarName
             key: root.avatarKey
             peer: root.avatarPeer
+            foto: root.avatarFoto
             size: 46
             anchors.verticalCenter: parent.verticalCenter
         }

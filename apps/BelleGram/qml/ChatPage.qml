@@ -22,6 +22,13 @@ Rectangle {
 
     function sonda() { return liste.atYEnd || liste.count < 2; }
     function sonaGit() { sonaZamanlayici.restart(); }
+    // ilk okunmamis mesaj ekranin ustunde gorunsun
+    property int okunmamisIndeks: -1
+    function okunmamisaGit(i) { okunmamisIndeks = i; okunmamisZamanlayici.restart(); }
+    Timer {
+        id: okunmamisZamanlayici; interval: 80
+        onTriggered: if (root.okunmamisIndeks >= 0 && root.okunmamisIndeks < liste.count) liste.positionViewAtIndex(root.okunmamisIndeks, ListView.Beginning)
+    }
     function konumKoru(eklenen) {
         liste.positionViewAtIndex(Math.min(eklenen, liste.count - 1), ListView.Beginning);
     }
@@ -244,6 +251,7 @@ Rectangle {
         subtitle: !tg.bagli ? qsTr("Bağlanıyor…") : (root.yaziyorMetni !== "" ? root.yaziyorMetni : root.durumMetni)
         avatarName: app.acikAd
         avatarKey: app.acik
+        avatarFoto: app.acikFoto
         busy: app.gecmisYukleniyor
         onBack: app.sohbetKapat()
     }
@@ -731,6 +739,7 @@ Rectangle {
                         onCursorRectangleChanged: kaydir.gorunur(cursorRectangle)
                         Keys.onReturnPressed: { root.gonder(); event.accepted = true; }
                         Keys.onEnterPressed: { root.gonder(); event.accepted = true; }
+                        Keys.onSelectPressed: { root.gonder(); event.accepted = true; }
                         onTextChanged: {
                             var simdi = new Date().getTime();
                             if (text !== "" && root.duzenlenen === "" && simdi - root.sonYaziyor > 5000) { root.sonYaziyor = simdi; tg.yaziyor(app.acik); }

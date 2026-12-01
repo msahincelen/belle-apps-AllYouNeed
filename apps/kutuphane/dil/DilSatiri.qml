@@ -9,14 +9,16 @@ Item {
     property color ikinci: "#8696A0"
     property color vurgu: "#21C063"
     property int boyut: 22
-    property string hedef: dil.secim === "auto" ? dil.kod : dil.secim
+    property string hedef: dil.secim === "auto" ? dil.kod : (dil.secim === "ar" && !dil.arapcaVar ? "en" : dil.secim)
+    // dokununca sirayla: Turkce -> English -> العربية (uygulamanin Arapca sozlugu varsa) -> Turkce
+    function sonraki() { return hedef === "tr" ? "en" : (hedef === "en" && dil.arapcaVar ? "ar" : "tr"); }
     signal degisti
     height: Math.max(64, metinler.height + 20)
 
     Column {
         id: metinler
         anchors { left: parent.left; right: hap.left; rightMargin: 12; verticalCenter: parent.verticalCenter }
-        Text { text: "Dil / Language"; color: root.yazi; font.pixelSize: root.boyut }
+        Text { text: dil.arapcaVar ? "Dil / Language / اللغة" : "Dil / Language"; color: root.yazi; font.pixelSize: root.boyut }
         Text {
             width: parent.width
             visible: dil.yenidenBaslat
@@ -32,10 +34,10 @@ Item {
         width: hapMetin.paintedWidth + 32; height: 40; radius: 20
         color: "transparent"
         border.width: 2; border.color: root.vurgu
-        Text { id: hapMetin; anchors.centerIn: parent; text: root.hedef === "en" ? "English" : "Türkçe"; color: root.vurgu; font.pixelSize: root.boyut - 3; font.bold: true }
+        Text { id: hapMetin; anchors.centerIn: parent; text: root.hedef === "en" ? "English" : root.hedef === "ar" ? "العربية" : "Türkçe"; color: root.vurgu; font.pixelSize: root.boyut - 3; font.bold: true }
     }
     MouseArea {
         anchors.fill: parent
-        onClicked: { dil.sec(root.hedef === "en" ? "tr" : "en"); root.degisti(); }
+        onClicked: { dil.sec(root.sonraki()); root.degisti(); }
     }
 }

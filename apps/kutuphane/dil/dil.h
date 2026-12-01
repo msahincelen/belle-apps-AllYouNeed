@@ -1,7 +1,7 @@
 #ifndef DIL_H
 #define DIL_H
 
-// Dil destegi (Turkce / English) - tum Belle uygulamalarinda ortak.
+// Dil destegi (Turkce / English / istege bagli Arapca) - tum Belle uygulamalarinda ortak.
 //
 // Kaynak metinler Turkcedir. Ingilizce secildiginde uygulamanin ":/dil/en.txt" sozlugu yuklenir:
 //   - QML:  qsTr("Ayarlar")                      -> "Settings"
@@ -9,8 +9,8 @@
 //           qsTr("%1 yeni mesaj").arg(n)
 //   - C++:  Dil::t("Kaydedildi")                  (UTF-8 kaynak metin)
 //
-// Secim tum uygulamalarda ortaktir: C:/Data/E6/dil.ini  (dil=auto|tr|en). "auto": telefon dili Turkce ise
-// Turkce, degilse Ingilizce. Degisiklik uygulama yeniden acilinca gecerli olur.
+// Secim tum uygulamalarda ortaktir: C:/Data/E6/dil.ini  (dil=auto|tr|en|ar). "auto": telefon dili Turkce ise
+// Turkce, degilse Ingilizce. Degisiklik uygulama yeniden acilinca gecerli olur. Arapca: uygulamada :/dil/ar.txt varsa (kutuphane/dil/sozluk_ar).
 //
 // Sozluk bicimi (UTF-8): her satir  Turkce<TAB>English . "\n" ve "\t" kacislari desteklenir, # ile baslayan
 // satir yorumdur. Bulunamayan metin oldugu gibi (Turkce) gosterilir.
@@ -48,6 +48,7 @@ class Dil : public QObject
     Q_PROPERTY(QString secim READ secim NOTIFY degisti)             // kayitli secim: "auto" | "tr" | "en"
     Q_PROPERTY(bool yenidenBaslat READ yenidenBaslat NOTIFY degisti) // secim etkin dilden farkli: yeniden ac
     Q_PROPERTY(bool ingilizce READ ingilizce CONSTANT)
+    Q_PROPERTY(bool arapcaVar READ arapcaVar CONSTANT)              // uygulamada :/dil/ar.txt var mi
 public:
     static Dil *kur(QCoreApplication *app, const QString &sozluk = QString(":/dil/en.txt"));
     static Dil *tek() { return s_tek; }
@@ -55,14 +56,16 @@ public:
     static QString t(const char *utf8);
     static QString t(const QString &tr);
     // Sunucuya giden isteklere: req.setRawHeader("X-Lang", Dil::kodu());  (sunucu hata mesajlarini bu dilde dondurur)
-    static QByteArray kodu() { return s_tek ? s_tek->m_kod.toLatin1() : QByteArray("tr"); }
+    // (Arapca secildiginde sunucular Arapca bilmediginden Ingilizce istenir)
+    static QByteArray kodu() { return s_tek ? (s_tek->m_kod == "ar" ? QByteArray("en") : s_tek->m_kod.toLatin1()) : QByteArray("tr"); }
 
     QString kod() const { return m_kod; }
     QString secim() const { return m_secim; }
     bool yenidenBaslat() const;
     bool ingilizce() const { return m_kod == "en"; }
+    bool arapcaVar() const;
 
-    Q_INVOKABLE void sec(const QString &secim);        // "auto" | "tr" | "en"
+    Q_INVOKABLE void sec(const QString &secim);        // "auto" | "tr" | "en" | "ar"
     Q_INVOKABLE QString ceviri(const QString &tr) const { return t(tr); }
 
 signals:
@@ -72,6 +75,8 @@ private:
     explicit Dil(QObject *parent = 0);
     static QString ayarDosyasi();
     static QString otomatikKod();
+    static QString hedefKod(const QString &secim);
+    QString m_arSozluk;
     static Dil *s_tek;
     QString m_kod, m_secim;
     SozlukCevirmen *m_cev;

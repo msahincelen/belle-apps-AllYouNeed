@@ -243,7 +243,7 @@ void Telegram::basla()
     m_benAd = s.value(L1("benAd")).toString();
     m_telefon = s.value(L1("telefon")).toString();
     apiOku();
-    kayit(L1("basla: dc%1 girisli=%2 api=%3 surum=0.3.1").arg(m_anaDc).arg(m_girisli).arg(m_apiId ? L1("var") : L1("yok")));
+    kayit(L1("basla: dc%1 girisli=%2 api=%3 surum=0.3.2").arg(m_anaDc).arg(m_girisli).arg(m_apiId ? L1("var") : L1("yok")));
     if (m_oncekiCokme) { kayit(L1("UYARI: onceki oturum duzgun kapanmadi (cokme ya da sistem kapatti)")); m_oncekiCokme = false; }
     kayit(L1("nabiz: ") + bellekOzeti());
     if (!m_apiId || m_apiHash.isEmpty()) { durumYap(L1("api")); return; }   // apiAyarla() basla()'yi yeniden cagirir
@@ -312,7 +312,7 @@ void Telegram::initAyarla(Baglanti *b) const
     ib.apiId = m_apiId;
     ib.cihaz = L1("Nokia E6");
     ib.sistem = L1("Symbian Belle");
-    ib.surum = L1("BelleGram 0.3.1");
+    ib.surum = L1("BelleGram 0.3.2");
     ib.dil = Dil::tek() ? Dil::tek()->kod() : L1("tr");
     b->initAyarla(ib);
 }
@@ -1014,7 +1014,31 @@ QVariantMap Telegram::kisiOge(qint64 id) const
     if (!d.isEmpty()) alt = alt.isEmpty() ? d : alt + L1("  ·  ") + d;
     o.insert(K("alt"), alt);
     o.insert(K("tur"), u.value(K("bot")).toBool() ? L1("bot") : L1("kisi"));
+    o.insert(K("foto"), fotoAnahtari(L1("u") + QString::number(id)));
     return o;
+}
+
+// Profil fotografi (kucuk, ~160x160 JPEG): kisi/grup nesnesindeki photo_id ile upload.getFile'dan indirilir,
+// medya klasorunde onbelleklenir. Foto degisince photo_id degisir, yeni dosya iner.
+QString Telegram::fotoAnahtari(const QString &key) const
+{
+    if (key.size() < 2) return QString();
+    const qint64 id = key.mid(1).toLongLong();
+    const QVariantMap foto = (key.at(0) == QLatin1Char('u') ? m_kisiler.value(id) : m_gruplar.value(id)).value(K("photo")).toMap();
+    const QString t = foto.value(K("_")).toString();
+    if (t != L1("userProfilePhoto") && t != L1("chatPhoto")) return QString();
+    const qint64 fotoId = uzun(foto.value(K("photo_id")));
+    if (!fotoId) return QString();
+    const QString a = L1("av_") + key + L1("_") + QString::number(fotoId);
+    if (!m_medya.contains(a)) {
+        const QVariantMap peer = girdiPeer(key);
+        if (peer.value(K("_")).toString() == L1("inputPeerEmpty")) return QString();
+        QVariantMap konum = harita("inputPeerPhotoFileLocation");
+        konum.insert(K("peer"), peer);
+        konum.insert(K("photo_id"), qlonglong(fotoId));
+        medyaKaydiEkle(a, foto.value(K("dc_id")).toInt(), konum, 0, medyaKlasoru() + L1("/") + a + L1(".jpg"), false);
+    }
+    return a;
 }
 
 QVariantMap Telegram::sohbetOge(const QString &key) const
@@ -1023,6 +1047,7 @@ QVariantMap Telegram::sohbetOge(const QString &key) const
     o.insert(K("id"), key);
     o.insert(K("ad"), sohbetAdi(key));
     if (key.isEmpty()) return o;
+    o.insert(K("foto"), fotoAnahtari(key));
     if (key.at(0) == QLatin1Char('u')) {
         o.insert(K("tur"), L1("kisi"));
         const QString un = m_kisiler.value(key.mid(1).toLongLong()).value(K("username")).toString();
@@ -1334,14 +1359,15 @@ void Telegram::sohbetSil(const QString &sohbet)
 }
 
 // ======================================================================= mesaj islemleri
-void Telegram::mesajlariYukle(const QString &sohbet, bool eskiler)
+void Telegram::mesajlariYukle(const QString &sohbet, bool eskiler, int okunmamis)
 {
     QVariantMap p;
     p.insert(K("peer"), girdiPeer(sohbet));
     p.insert(K("offset_id"), eskiler ? m_enEski.value(sohbet) : 0);
     p.insert(K("offset_date"), 0);
     p.insert(K("add_offset"), 0);
-    p.insert(K("limit"), 30);
+    // Okunmamis cok ise hepsi gelsin (kullanici ilk okunmamistan okumaya baslar); Telegram en fazla 100 verir
+    p.insert(K("limit"), !eskiler && okunmamis > 25 ? qMin(100, okunmamis + 5) : 30);
     p.insert(K("max_id"), 0);
     p.insert(K("min_id"), 0);
     p.insert(K("hash"), qlonglong(0));
@@ -1717,6 +1743,7 @@ void Telegram::medyaIndir(const QString &anahtar)
     if (!m_medya.contains(anahtar)) { emit medyaHata(anahtar, Dil::t("Dosya bilgisi yok")); return; }
     const QString hazir = medyaYolu(anahtar);
     if (!hazir.isEmpty()) { emit medyaHazir(anahtar, hazir); return; }
+    if (m_fotoHata.contains(anahtar)) return;
     if (m_indAktif && m_ind.anahtar == anahtar) return;
     for (int i = 0; i < m_indKuyruk.size(); ++i) {
         if (m_indKuyruk[i].anahtar == anahtar) {
@@ -1817,6 +1844,7 @@ void Telegram::indirmeBitti(const QString &hata)
     m_indZaman.stop();
     const QString a = m_ind.anahtar;
     if (!hata.isEmpty()) kayit(L1("indirme hatasi ") + a + L1(": ") + hata);
+    if (!hata.isEmpty() && a.startsWith(L1("av_"))) m_fotoHata.insert(a);
     m_indAktif = false;
     m_ind = Indirme();
     if (hata.isEmpty()) emit medyaHazir(a, sonDosya(a));

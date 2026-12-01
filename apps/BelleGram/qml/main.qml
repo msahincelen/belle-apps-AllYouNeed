@@ -33,6 +33,8 @@ Rectangle {
     property string acik: ""          // acik sohbetin kimligi (u123 / c123 / k123)
     property string acikAd: ""
     property string acikTur: ""
+    property string acikFoto: ""
+    property int acikOkunmamis: 0     // sohbet acilirken okunmamis sayisi: ilk okunmamis mesajda acilir
     property bool sohbetSonu: false
     property bool sohbetYukleniyor: false
     property bool gecmisSonu: false
@@ -53,7 +55,7 @@ Rectangle {
     }
     function sohbetNorm(o) {
         return { sid: o.id, ad: o.ad || "", son: o.son || "", zaman: o.zaman || 0, okunmamis: o.okunmamis || 0,
-                 benden: !!o.benden, sabit: !!o.sabit, tur: o.tur || "kisi", sessiz: !!o.sessiz, yaziyor: "" };
+                 benden: !!o.benden, sabit: !!o.sabit, tur: o.tur || "kisi", sessiz: !!o.sessiz, yaziyor: "", foto: o.foto || "" };
     }
     // mesaj: onbellekte inmis medya varsa yolunu hemen koy
     function mesajNorm(h) {
@@ -77,9 +79,11 @@ Rectangle {
         mesajModel.clear();
         gecmisSonu = false;
         gecmisYukleniyor = true;
-        tg.mesajlariYukle(id, false);
-        sohbetSayfasi.sifirla();
         var i = sohbetBul(id);
+        acikOkunmamis = i >= 0 ? sohbetModel.get(i).okunmamis : 0;
+        acikFoto = i >= 0 ? sohbetModel.get(i).foto : "";
+        tg.mesajlariYukle(id, false, acikOkunmamis);
+        sohbetSayfasi.sifirla();
         if (i >= 0) sohbetModel.setProperty(i, "okunmamis", 0);
         bildirim.temizle(id);
     }
@@ -108,9 +112,12 @@ Rectangle {
     Connections {
         target: bildirim
         onDokunuldu: if (!app.girisEkrani) app.bildirimSohbeti(sohbet)
-        onOndeDegisti: if (bildirim.onde && app.acik !== "") { tg.okundu(app.acik); bildirim.temizle(app.acik); }
+        onOndeDegisti: if (bildirim.onde && app.acik !== "") { tg.okundu(app.acik); bildirim.temizle(app.acik); app.okunduSay(app.acik); }
     }
+    // acik sohbet ekranda okundu: listedeki sayaci sifirla
+    function okunduSay(id) { var i = sohbetBul(id); if (i >= 0) sohbetModel.setProperty(i, "okunmamis", 0); }
     function sohbetKapat() {
+        if (acik !== "") { tg.okundu(acik); okunduSay(acik); }
         sohbetSayfasi.sifirla();
         acik = "";
         acikAd = "";
@@ -150,6 +157,7 @@ Rectangle {
                 o.sabit = eski.sabit;
                 o.tur = eski.tur;
                 if (!o.ad) o.ad = eski.ad;
+                if (!o.foto) o.foto = eski.foto;
                 sohbetModel.set(i, o);
                 if (!o.sabit) { var hedef = sabitlenenSonu(); if (i > hedef) sohbetModel.move(i, hedef, 1); }
             } else {
@@ -164,7 +172,20 @@ Rectangle {
             if (!eskiler) {
                 mesajModel.clear();
                 for (var i = liste.length - 1; i >= 0; i--) mesajModel.append(mesajNorm(liste[i]));
-                sohbetSayfasi.sonaGit();
+                // okunmamis mesaj varsa ilk okunmamista ac (ustte biraz onceki mesajlar kalir)
+                var gelenSay = 0;
+                if (acikOkunmamis > 1) {
+                    var ilk = mesajModel.count;
+                    for (var u = mesajModel.count - 1; u >= 0 && gelenSay < acikOkunmamis; u--) {
+                        if (!mesajModel.get(u).benden) { gelenSay++; ilk = u; }
+                    }
+                    if (gelenSay > 1) {
+                        sohbetSayfasi.okunmamisaGit(ilk);
+                        toast.show(qsTr("%1 okunmamış mesaj").arg(acikOkunmamis));
+                    }
+                }
+                if (gelenSay <= 1) sohbetSayfasi.sonaGit();
+                acikOkunmamis = 0;
                 tg.okundu(sohbet);
             } else {
                 for (var k = 0; k < liste.length; k++) mesajModel.insert(0, mesajNorm(liste[k]));
@@ -237,7 +258,8 @@ Rectangle {
         onSohbetOzellik: {
             var i = sohbetBul(sohbet);
             if (i < 0) return;
-            sohbetModel.setProperty(i, ad, deger);
+            var d = ad === "okunmamis" && sohbet === acik && bildirim.onde ? 0 : deger;
+            sohbetModel.setProperty(i, ad, d);
             if (ad === "sabit") {
                 if (deger) sohbetModel.move(i, 0, 1);
                 else { var h = sabitlenenSonu(); if (i < h) sohbetModel.move(i, h, 1); }

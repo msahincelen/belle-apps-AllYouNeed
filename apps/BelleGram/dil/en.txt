@@ -12,6 +12,7 @@
 %1 grubu oluşturdu	%1 created the group
 %1 gruptan ayrıldı	%1 left the group
 %1 karo indirildi%2	%1 tiles downloaded%2
+%1 okunmamış mesaj	%1 unread messages
 %1 Telegram'a katıldı	%1 joined Telegram
 %1 uydu kilitlendi, konum hesaplanıyor	%1 satellites locked, calculating position
 (adsız)	(unnamed)

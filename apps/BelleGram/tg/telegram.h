@@ -61,7 +61,8 @@ public:
     Q_INVOKABLE QString kisiDurumu(const QString &sohbet) const;
     Q_INVOKABLE QString kayitliSohbet() const { return QString::fromLatin1("u") + QString::number(m_benId); }
     // mesajlar
-    Q_INVOKABLE void mesajlariYukle(const QString &sohbet, bool eskiler);
+    // okunmamis > 0: sohbet ilk acilirken okunmamislarin hepsi (en fazla 100) + biraz oncesi yuklenir
+    Q_INVOKABLE void mesajlariYukle(const QString &sohbet, bool eskiler, int okunmamis = 0);
     Q_INVOKABLE void mesajGonder(const QString &sohbet, const QString &metin, const QString &yanitId = QString());
     Q_INVOKABLE void mesajDuzenle(const QString &sohbet, const QString &id, const QString &metin);
     Q_INVOKABLE void mesajSil(const QString &sohbet, const QString &id, bool herkesten);
@@ -161,6 +162,7 @@ private:
     QString mesajOzet(const QVariantMap &h) const;
     QVariantMap kisiOge(qint64 id) const;
     QVariantMap sohbetOge(const QString &key) const;
+    QString fotoAnahtari(const QString &key) const;   // profil fotografi medya anahtari ("" = foto yok)
     void yeniMesajIsle(const QVariantMap &m);
     void tekGuncelleme(const QVariantMap &u);
     QString yaziyorMetni(const QVariantMap &action) const;
@@ -205,6 +207,7 @@ private:
     QHash<qint64, QString> m_rastgele;        // random_id -> "sohbet|geciciId"
     QSet<QString> m_gorulen;                  // "sohbet:id"
     mutable QHash<QString, QVariantMap> m_medya;   // medya anahtari -> konum bilgisi
+    QSet<QString> m_fotoHata;                 // inemeyen profil fotograflari (tekrar tekrar istenmesin)
     mutable QHash<QString, QVariantMap> m_ozet;    // "sohbet:id" -> {ad, ozet} (yanit alintilari)
     // sohbet listesi sayfalama
     int m_sonTarih, m_sonMesaj;

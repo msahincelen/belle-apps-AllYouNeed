@@ -1,0 +1,259 @@
+# Arapca sozluk: Turkce ¦ العربية (araclar/dil_cikar.ps1 uygulamanin dil/ar.txt dosyasini buradan uretir)
+ (kaba: ağ / baz istasyonu), GPS hassaslaşıyor… ¦  (تقريبي: الشبكة / برج الاتصال)، جارٍ تحسين دقة GPS…
+ → yeniden açınca:  ¦  → بعد إعادة التشغيل: 
+ • %1/%2 uydu ¦  • %1/%2 قمر صناعي
+ dk ¦  د
+ km ¦  كم
+ sa  ¦  س
+ uzakta ¦  بعيدًا
+%1 bir mesajı sabitledi ¦ قام %1 بتثبيت رسالة
+%1 gruba ekledi ¦ أضاف %1 إلى المجموعة
+%1 gruba katıldı ¦ انضم %1 إلى المجموعة
+%1 grubu oluşturdu ¦ أنشأ %1 المجموعة
+%1 gruptan ayrıldı ¦ غادر %1 المجموعة
+%1 karo indirildi%2 ¦ تم تنزيل %1 مربع خريطة%2
+%1 okunmamış mesaj ¦ %1 رسالة غير مقروءة
+%1 Telegram'a katıldı ¦ انضم %1 إلى تيليجرام
+%1 uydu kilitlendi, konum hesaplanıyor ¦ تم التقاط %1 قمر، جارٍ حساب الموقع
+(adsız) ¦ (بدون اسم)
+(indirmek için dokunun) ¦ (اضغط للتنزيل)
+, %1 indirilemedi ¦ ، فشل %1
+[Kanal]  ¦ [قناة]
+© OpenStreetMap katkıcıları ¦ © مساهمو OpenStreetMap
+Açık (OSM) ¦ فاتح (OSM)
+Açık tema ¦ السمة الفاتحة
+Ad, @kullanıcı adı ya da numara ¦ الاسم أو @اسم المستخدم أو الرقم
+Adres, yer ya da işletme ara ¦ ابحث عن عنوان أو مكان أو نشاط تجاري
+Ağustos ¦ أغسطس
+Alınamadı ¦ فشل
+Alınamadı, dokunun ¦ فشل، اضغط لإعادة المحاولة
+Anket ¦ استطلاع
+Anlık konum ¦ الموقع المباشر
+Anlık konumum ¦ موقعي المباشر
+API bilgilerini değiştir ¦ تغيير بيانات API
+API bilgilerini değiştir (çıkış yapar) ¦ تغيير بيانات API (سيتم تسجيل الخروج)
+api_hash (32 karakter) ¦ api_hash (32 حرفًا)
+api_hash 32 karakter olmalı (0-9, a-f). Şu an: %1 ¦ يجب أن يتكون api_hash من 32 حرفًا (0-9، a-f). الحالي: %1
+api_id (rakam) ¦ api_id (أرقام)
+api_id / api_hash geçersiz. my.telegram.org'daki değerleri yeniden girin. ¦ api_id / api_hash غير صالح. أعد إدخال القيم من my.telegram.org.
+api_id yalnızca rakamlardan oluşmalı. ¦ يجب أن يحتوي api_id على أرقام فقط.
+Ara ¦ بحث
+Aralık ¦ ديسمبر
+Arama yapılamadı ( ¦ فشل البحث (
+Aranıyor… ¦ جارٍ البحث…
+Arazi ¦ تضاريس
+Bağlanılamadı ¦ تعذر الاتصال
+Bağlanıyor… ¦ جارٍ الاتصال…
+Bağlantı koptu. Lütfen tekrar deneyin. ¦ انقطع الاتصال. يرجى المحاولة مرة أخرى.
+Bağlantı kuruluyor… ¦ جارٍ الاتصال…
+Başa sabitle ¦ تثبيت في الأعلى
+Benden sil ¦ حذف لدي
+Benim konumum ¦ موقعي
+Bir dosya seçin ¦ اختر ملفًا
+bot ¦ بوت
+Bu api_id herkese açık yayınlandığı için Telegram tarafından kısıtlanmış. Kendi api_id'nizi girin. ¦ قيّد تيليجرام معرف api_id هذا لأنه نُشر علنًا. أدخل api_id الخاص بك.
+bu ay görüldü ¦ شوهد هذا الشهر
+bu hafta görüldü ¦ شوهد هذا الأسبوع
+Bu konumu gönder ¦ إرسال هذا الموقع
+Bu mesajı düzenleme süresi doldu. ¦ انتهت مهلة تعديل هذه الرسالة.
+Bu mesajı silme izniniz yok. ¦ ليس لديك إذن بحذف هذه الرسالة.
+Bu numara Telegram tarafından engellenmiş. ¦ هذا الرقم محظور من تيليجرام.
+Bu numarayla bir Telegram hesabı yok. Önce resmi uygulamadan kaydolun. ¦ لا يوجد حساب تيليجرام بهذا الرقم. سجّل أولًا من التطبيق الرسمي.
+Bu sohbete medya gönderilemiyor. ¦ لا يمكن إرسال الوسائط إلى هذه المحادثة.
+Bu sohbete yazma izniniz yok. ¦ ليس لديك إذن بالكتابة في هذه المحادثة.
+Bu sohbette bu ifade kullanılamıyor. ¦ هذا التفاعل غير متاح في هذه المحادثة.
+Bu sürümde ses kaydı yok. ¦ التسجيل الصوتي غير متاح في هذا الإصدار.
+Bu şifre türü desteklenmiyor. ¦ نوع كلمة المرور هذا غير مدعوم.
+Bu telefonda konum servisi bulunamadı ¦ لم يتم العثور على خدمة الموقع في هذا الهاتف
+Bugün ¦ اليوم
+bugün %1 ¦ اليوم %1
+çevrimiçi ¦ متصل
+Çıkartma ¦ ملصق
+çıkartma seçiyor… ¦ يختار ملصقًا…
+Çıkış yap ¦ تسجيل الخروج
+Çok fazla deneme. %1 dakika sonra tekrar deneyin. ¦ محاولات كثيرة جدًا. حاول مرة أخرى بعد %1 دقيقة.
+Dahili hafıza ¦ الذاكرة الداخلية
+Daralt ¦ طي
+Depolama yeri ¦ مكان التخزين
+Desteklenmeyen mesaj ¦ رسالة غير مدعومة
+Devamını oku ¦ اقرأ المزيد
+Dosya ¦ ملف
+Dosya açılamadı. ¦ تعذر فتح الملف.
+Dosya bilgisi yok ¦ لا توجد معلومات عن الملف
+Dosya boş ¦ الملف فارغ
+Dosya çok büyük (en fazla 2000 MB). ¦ الملف كبير جدًا (الحد الأقصى 2000 ميغابايت).
+dosya gönderiyor… ¦ يرسل ملفًا…
+Dosya seç ¦ اختر ملفًا
+Dosya yazılamadı ¦ تعذرت كتابة الملف
+Dosyanın süresi doldu; sohbeti yeniden açın. ¦ انتهت صلاحية الملف؛ أعد فتح المحادثة.
+Dosyayı aç ¦ فتح الملف
+Durdur ¦ إيقاف
+Durduruldu: %1 / %2 karo ¦ توقف: %1 / %2 مربع
+Dün ¦ أمس
+dün %1 ¦ أمس %1
+Düzenle ¦ تعديل
+düzenlendi  ¦ معدّلة
+Düzenleniyor ¦ جارٍ التعديل
+Ekim ¦ أكتوبر
+Emin misiniz?  ¦ هل أنت متأكد؟
+Ev klasörü ¦ المجلد الرئيسي
+Evet, sil / ayrıl ¦ نعم، احذف / غادر
+Eylül ¦ سبتمبر
+Fotoğraf ¦ صورة
+fotoğraf gönderiyor… ¦ يرسل صورة…
+Fotoğraf okunamadı. ¦ تعذرت قراءة الصورة.
+Fotoğraf seç ¦ اختر صورة
+Fotoğrafı aç ¦ فتح الصورة
+Galeriye kaydet ¦ حفظ في المعرض
+Geçmiş temizlendi ¦ تم مسح السجل
+Geçmişi temizle ¦ مسح السجل
+Genel arama ¦ بحث عام
+GIF ¦ GIF
+Giriş kodu ¦ رمز الدخول
+Giriş yap ¦ تسجيل الدخول
+Google Maps ¦ خرائط Google
+Gönder ¦ إرسال
+Gönderilecek kişi:  ¦ إرسال إلى:
+Görüntülü mesaj ¦ رسالة فيديو
+GPS kapalı ¦ GPS متوقف
+GPS kapalı • son konum ±%1 m ¦ GPS متوقف • آخر موقع ±%1 م
+GPS'e bağlanılıyor… uydu aranıyor ¦ جارٍ الاتصال بـ GPS… البحث عن الأقمار
+Grup ¦ مجموعة
+grup ¦ مجموعة
+Grup adı: %1 ¦ اسم المجموعة: %1
+Grup fotoğrafı değişti ¦ تم تغيير صورة المجموعة
+grup, %1 üye ¦ مجموعة، %1 عضو
+Gruptan ayrıl ¦ مغادرة المجموعة
+Günlüğü gizle ¦ إخفاء السجل
+Günlüğü göster ¦ عرض السجل
+Harici kart ¦ البطاقة الخارجية
+Haritada açmak için dokunun ¦ اضغط للفتح على الخريطة
+Haritayı kaydırın: iğnenin olduğu yer gönderilir ¦ حرّك الخريطة: يتم إرسال موضع الدبوس
+Haziran ¦ يونيو
+Henüz mesaj yok ¦ لا توجد رسائل بعد
+Herkesten sil ¦ حذف لدى الجميع
+Hesabınızda bulut şifresi açık. Şifrenizi girin. ¦ حسابك محمي بكلمة مرور سحابية. أدخل كلمة المرور.
+İfade bırak ¦ تفاعل
+İfadeyi kaldır ¦ إزالة التفاعل
+İki adımlı doğrulama ¦ التحقق بخطوتين
+İlet ¦ إعادة توجيه
+İlet… ¦ إعادة توجيه…
+İletildi:  ¦ محوَّلة:
+İletildi: %1 ¦ محوَّلة: %1
+İndir ¦ تنزيل
+İpucu:  ¦ تلميح:
+kanal ¦ قناة
+kanal, %1 abone ¦ قناة، %1 مشترك
+Kanaldan ayrıl ¦ مغادرة القناة
+Kasım ¦ نوفمبر
+Kaydedildi:  ¦ تم الحفظ:
+Kaydedilemedi ¦ تعذر الحفظ
+Kaydediliyor… göndermek için dokunun ¦ جارٍ التسجيل… اضغط للإرسال
+Kaydet ve devam et ¦ حفظ ومتابعة
+Kayıt açılamadı. ¦ تعذر بدء التسجيل.
+Kayıt çok kısa. ¦ التسجيل قصير جدًا.
+Kayıt yazılamadı. ¦ تعذر حفظ التسجيل.
+Kayıtlı Mesajlar ¦ الرسائل المحفوظة
+Kendi Telegram uygulama kimliğiniz gerekir: bilgisayardan my.telegram.org → \"API development tools\" bölümünde bir uygulama oluşturun, api_id ve api_hash değerlerini yazın (Ctrl+V ile yapıştırabilirsiniz). Yalnızca bu telefonda saklanır. ¦ تحتاج إلى معرف تطبيق تيليجرام خاص بك: من الحاسوب أنشئ تطبيقًا في my.telegram.org → \"API development tools\" وأدخل قيمتي api_id و api_hash (Ctrl+V للصق). تُحفظ في هذا الهاتف فقط.
+kendinize not ¦ ملاحظة لنفسك
+Kişi ¦ جهة اتصال
+Kişiler ¦ جهات الاتصال
+Kişiler yükleniyor… ¦ جارٍ تحميل جهات الاتصال…
+Kod az önce istendi. Gelmesini birkaç saniye bekleyin. ¦ تم طلب رمز للتو. انتظر بضع ثوانٍ حتى يصل.
+Kod gönder ¦ إرسال الرمز
+Kod gönderildi. ¦ تم إرسال الرمز.
+Kod isteniyor… ¦ جارٍ طلب الرمز…
+Kod sesli arama ile söylenecek. ¦ سيُقرأ الرمز في مكالمة هاتفية.
+Kod SMS ile gönderildi. ¦ تم إرسال الرمز عبر SMS.
+Kod yanlış. ¦ رمز خاطئ.
+Kod, Telegram uygulamanıza (başka bir cihazdaki) mesaj olarak gönderildi. ¦ تم إرسال الرمز كرسالة إلى تطبيق تيليجرام لديك (على جهاز آخر).
+Kodu girin ¦ أدخل الرمز
+Kodun süresi doldu. Yeni kod isteyin. ¦ انتهت صلاحية الرمز. اطلب رمزًا جديدًا.
+Konum ¦ الموقع
+Konum aranıyor… (uydu araması açık havada daha hızlıdır) ¦ جارٍ البحث عن الموقع… (البحث عن الأقمار أسرع في الهواء الطلق)
+Konum bulunamadı. Açık havada tekrar deneyin (GPS ilk uydu araması birkaç dakika sürebilir). ¦ لم يتم العثور على الموقع. حاول مرة أخرى في الهواء الطلق (قد يستغرق أول بحث عن الأقمار بضع دقائق).
+Konum bulundu ±%1 m ¦ تم العثور على الموقع ±%1 م
+konum seçiyor… ¦ يختار موقعًا…
+Konum servisi bu derlemede yok ¦ خدمة الموقع غير متاحة في هذا الإصدار
+Kopyala ¦ نسخ
+Kopyalanacak metin yok ¦ لا يوجد نص لنسخه
+Koyu ¦ داكن
+Koyu tema ¦ السمة الداكنة
+Mart ¦ مارس
+Mayıs ¦ مايو
+Mesaj ¦ رسالة
+Mesaj değişmedi. ¦ لم تتغير الرسالة.
+Mesaj kopyalandı ¦ تم نسخ الرسالة
+Mikrofon açılamadı (kod %1). ¦ تعذر فتح الميكروفون (الرمز %1).
+Mikrofon bu ses biçimini desteklemiyor. ¦ الميكروفون لا يدعم تنسيق الصوت هذا.
+Müzik ¦ موسيقى
+Nisan ¦ أبريل
+Numarayı değiştir ¦ تغيير الرقم
+Ocak ¦ يناير
+Okundu olarak işaretle ¦ وضع علامة كمقروءة
+Ortala ¦ توسيط
+Otomatik ¦ تلقائي
+Oturum kapandı. Yeniden giriş yapın. ¦ انتهت الجلسة. سجّل الدخول مرة أخرى.
+Önbellek ve indirmeler:  ¦ ذاكرة التخزين المؤقت والتنزيلات: 
+Örn. 905321234567 ¦ مثال: 905321234567
+Sabitlemeyi kaldır ¦ إلغاء التثبيت
+Ses ¦ صوت
+Ses çözülemedi ¦ تعذر فك ترميز الصوت
+Ses dosyası seç ¦ اختر ملفًا صوتيًا
+ses kaydediyor… ¦ يسجل صوتًا…
+Ses kodlanamadı:  ¦ تعذر ترميز الصوت:
+Sesi aç ¦ إلغاء الكتم
+Sesli arama ¦ مكالمة صوتية
+Sesli mesaj ¦ رسالة صوتية
+Sesli mesaj alınamadı:  ¦ تعذر جلب الرسالة الصوتية:
+Sesli mesaj çalınamadı ¦ تعذر تشغيل الرسالة الصوتية
+Sesli mesaj çalınamadı:  ¦ تعذر تشغيل الرسالة الصوتية:
+sesli mesaj gönderiyor… ¦ يرسل رسالة صوتية…
+Sessize al ¦ كتم
+Silinmiş hesap ¦ حساب محذوف
+Sistem belleği (C:) ¦ ذاكرة النظام (C:)
+Siz ¦ أنت
+Siz:  ¦ أنت:
+Sohbet ara ¦ البحث في المحادثات
+Sohbet bulunamadı. ¦ لم يتم العثور على المحادثة.
+Sohbet olayı ¦ حدث في المحادثة
+Sohbet sessize alındı ¦ تم كتم المحادثة
+Sohbet yok ¦ لا توجد محادثات
+Sohbeti sil ¦ حذف المحادثة
+Sohbetin sesi açıldı ¦ تم إلغاء كتم المحادثة
+Sohbetler ¦ المحادثات
+Sokak ¦ شوارع
+son görülme %1 ¦ آخر ظهور %1
+Sonuç bulunamadı ¦ لم يتم العثور على نتائج
+Sonuç yok ¦ لا توجد نتائج
+Şifre ¦ كلمة المرور
+Şifre doğrulanıyor (birkaç saniye sürebilir)… ¦ جارٍ التحقق من كلمة المرور (قد يستغرق بضع ثوانٍ)…
+Şifre yanlış. ¦ كلمة مرور خاطئة.
+Şubat ¦ فبراير
+Telefon numaranızı ülke koduyla yazın. Telegram size bir giriş kodu gönderecek. ¦ أدخل رقم هاتفك مع رمز الدولة. سيرسل لك تيليجرام رمز دخول.
+Telefon numarası geçersiz. ¦ رقم الهاتف غير صالح.
+Telefon numarasını ülke koduyla yazın (örn. 905321234567). ¦ أدخل رقم الهاتف مع رمز الدولة (مثال: 905321234567).
+Telefon taranıyor... ¦ جارٍ فحص الهاتف...
+Telefonda dosya bulunamadı. ¦ لم يتم العثور على الملف في الهاتف.
+Telegram API bilgileri ¦ بيانات Telegram API
+Telegram hatası: %1 ¦ خطأ تيليجرام: %1
+Telegram sunucusuna bağlı ¦ متصل بتيليجرام
+Telegram'a bağlanılıyor… ¦ جارٍ الاتصال بتيليجرام…
+Temmuz ¦ يوليو
+Uydu ¦ قمر صناعي
+Uydu aranıyor: %1 görünüyor, %2 kilitlendi (en az 3 gerekir) ¦ البحث عن الأقمار: %1 مرئي، %2 ملتقط (يلزم 3 على الأقل)
+Uygulamayı kapat ¦ إغلاق التطبيق
+Vazgeç ¦ إلغاء
+Video ¦ فيديو
+video gönderiyor… ¦ يرسل فيديو…
+Video seç ¦ اختر فيديو
+yakınlarda görüldü ¦ شوهد مؤخرًا
+Yanıt ¦ رد
+Yanıt:  ¦ رد:
+Yanıtla ¦ رد
+yazıyor… ¦ يكتب…
+Yeni mesaj ¦ رسالة جديدة
+Yükleniyor %1 ¦ جارٍ الرفع %1
+Yükleniyor… ¦ جارٍ التحميل…
+Zaman aşımı ¦ انتهت المهلة
+Zar ¦ نرد

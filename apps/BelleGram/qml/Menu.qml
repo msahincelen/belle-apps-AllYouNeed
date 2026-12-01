@@ -56,6 +56,7 @@ Item {
                 model: ogeModel
                 Keys.onReturnPressed: if (currentIndex >= 0) { var o = ogeModel.get(currentIndex); root.kapat(); root.secildi(o.kod, root.baglam); }
                 Keys.onEnterPressed: if (currentIndex >= 0) { var o = ogeModel.get(currentIndex); root.kapat(); root.secildi(o.kod, root.baglam); }
+                Keys.onSelectPressed: if (currentIndex >= 0) { var o = ogeModel.get(currentIndex); root.kapat(); root.secildi(o.kod, root.baglam); }
                 Keys.onEscapePressed: root.kapat()
                 delegate: Rectangle {
                     width: liste.width

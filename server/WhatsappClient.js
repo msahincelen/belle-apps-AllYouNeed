@@ -27,6 +27,18 @@ const authenticatedClients = {};
 const qrcodes = {};
 const takilma = {};     // hazir olmadan takilan istemciler icin yeniden kurma sayaci
 const baslatmaDenemesi = {};  // initialize() hata verince tekrar deneme sayaci
+const qrZamani = {};    // son QR olayinin zamani (eskimis QR telefona verilmesin)
+const baslamaZamani = {};  // istemcinin kuruldugu an
+
+// Istemcinin Chrome'u hala acik mi? (disaridan kapanirsa istemci nesnesi kalir ama sayfa olur)
+function tarayiciAcik(c) {
+    try { return !!(c && c.pupBrowser && c.pupBrowser.isConnected()); } catch (e) { return false; }
+}
+// QR telefona verilebilir mi: Chrome acik ve son QR 150 sn'den yeni (WhatsApp ~20 sn'de bir yeniler,
+// suresi dolunca kutuphane "yeniden yukle"ye basar; arada ~70 sn bosluk olabiliyor)
+function qrGecerli(id) {
+    return !!qrcodes[id] && tarayiciAcik(clients[id]) && Date.now() - (qrZamani[id] || 0) < 150000;
+}
 
 function clean(id) {
     return ("" + (id || "")).replace(/;interface=wifi/i, "").replace(/@c\.us$/, "").trim();
@@ -52,6 +64,7 @@ function startClient(id) {
         }
     });
     clients[id] = client;
+    baslamaZamani[id] = Date.now();
 
     client.on("loading_screen", (percent, message) => console.log(`[${id}] yukleniyor %${percent} ${message || ""}`));
     client.on("authenticated", () => {
@@ -83,7 +96,10 @@ function startClient(id) {
     client.on("change_state", (s) => console.log(`[${id}] durum: ${s}`));
 
     client.on("qr", (qr) => {
-        qrcodes[id] = qr;
+        // WhatsApp Web artik QR icine baglanti koyuyor; yeni telefon surumleri yalin "2@..." metnini reddediyor
+        if (clients[id] !== client) return;   // yerine yenisi kurulmus eski istemci
+        qrcodes[id] = /^https?:/.test(qr) ? qr : "https://wa.me/settings/linked_devices#" + qr;
+        qrZamani[id] = Date.now();
         console.log(`[${id}] QR kodu olusturuldu`);
     });
 
@@ -110,9 +126,24 @@ function startClient(id) {
     // Telefona bildirim icin gelen mesajlari kuyruga al
     client.on("message", (msg) => { queueNotify(id, msg).catch(() => { }); });
 
-    client.initialize().catch((err) => {
-        console.log(`[${id}] baslatilamadi: ${err.message}`);
-        if (clients[id] === client) delete clients[id];
+    client.initialize().then(() => {
+        // Chrome disaridan kapanirsa (ya da cokerse) bunu gunluge yaz; QR beklerken olduyse temiz QR'i yeniden baslat
+        if (!client.pupBrowser) return;
+        client.pupBrowser.on("disconnected", () => {
+            if (clients[id] !== client) return;
+            console.log(`[${id}] Chrome kapandi (${authenticatedClients[id] ? "oturum acikti" : "QR bekleniyordu"})`);
+            if (!authenticatedClients[id] && qrcodes[id]) { delete qrcodes[id]; pairClient(id).catch(() => { }); }
+        });
+    }, (err) => {
+        console.log(`[${id}] baslatilamadi: ${err && err.message}`);
+        // Bu istemcinin yerine yenisi kurulduysa (QR yeniden istendi) yalniz kendini kapat: asagidaki pkill
+        // ayni profili kullanan YENI istemcinin Chrome'unu da oldurur, telefonda olu bir QR kalirdi.
+        if (clients[id] && clients[id] !== client) {
+            client.destroy().catch(() => { });
+            console.log(`[${id}] eski baslatma denemesiydi, yeni istemciye dokunulmadi`);
+            return;
+        }
+        if (clients[id] === client) { delete clients[id]; delete qrcodes[id]; }
         // Acilista Chrome/sayfa bazen kopuyor ("frame got detached"); oturum dosyalari saglam,
         // telefonda cihaz bagli gorunur. Birakmak yerine Chrome'u kapatip artan aralikla tekrar dene.
         client.destroy().catch(() => { });
@@ -243,7 +274,7 @@ function getStatus(clientId) {
     const ok = authenticatedClients[clientId] !== undefined;
     return {
         isAuthenticated: ok,
-        qr: qrcodes[clientId],
+        qr: qrGecerli(clientId) ? qrcodes[clientId] : undefined,
         pushname: ok && c && c.info ? (c.info.pushname || "") : null,
         user: ok && c && c.info && c.info.wid ? (c.info.wid.user || "") : null,
         platform: ok && c && c.info ? (c.info.platform || "") : null
@@ -251,7 +282,7 @@ function getStatus(clientId) {
 }
 
 function getQr(clientId) {
-    return qrcodes[clientId];
+    return qrGecerli(clientId) ? qrcodes[clientId] : undefined;
 }
 
 // Tani: sunucudaki WhatsApp Web sayfasinin ekran goruntusu
@@ -288,7 +319,10 @@ async function restartClient(clientId) {
 // aksi halde (takili ya da telefondan cikis yapilmis oturum) eski profili silip temiz QR uret.
 async function pairClient(id) {
     if (authenticatedClients[id]) return "hazir";
-    if (clients[id] && qrcodes[id]) return "qr";
+    if (clients[id] && qrGecerli(id)) return "qr";
+    // Az once kurulmus ve Chrome'u acik istemci henuz QR uretmediyse bozma (telefon iki kez istek atabiliyor)
+    if (clients[id] && !qrcodes[id] && (!clients[id].pupBrowser || tarayiciAcik(clients[id])) && Date.now() - (baslamaZamani[id] || 0) < 60000) return "bekle";
+    if (clients[id] && qrcodes[id]) console.log(`[${id}] QR eskimis ya da Chrome kapanmis, yeniden kuruluyor`);
     const c = clients[id];
     delete clients[id];
     delete qrcodes[id];
