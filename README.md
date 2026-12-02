@@ -7,7 +7,10 @@ e-books, maps, a modern web browser, remote desktop and more to the **Nokia E6**
 > 🇹🇷 Türkçe açıklama: [README.tr.md](README.tr.md)
 
 Every app speaks **English and Turkish** (follows the phone language; switch in each app's settings under
-*Dil / Language*). The last column below shows which apps need the server.
+*Dil / Language*); BelleGram also speaks Arabic. The last column below shows which apps need the server.
+
+> 🤖 **Made with AI:** these apps, the server and this documentation were written with the help of artificial
+> intelligence (Claude by Anthropic). The apps are tested on a real Nokia E6.
 
 ## Apps
 

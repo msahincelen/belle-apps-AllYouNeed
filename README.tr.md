@@ -7,7 +7,11 @@ uygulamaları ile bunlardan gerekenlerin kullandığı küçük bir **Node.js su
 > 🇬🇧 English: [README.md](README.md)
 
 Tüm uygulamalar **Türkçe ve İngilizce** konuşur: telefonun dilini izler, her uygulamanın ayarlarındaki
-*Dil / Language* satırından değiştirilebilir. Hangi uygulamanın sunucu gerektirdiği tablonun son sütununda yazar.
+*Dil / Language* satırından değiştirilebilir; BelleGram ayrıca Arapça da konuşur. Hangi uygulamanın sunucu
+gerektirdiği tablonun son sütununda yazar.
+
+> 🤖 **Yapay zeka ile yapıldı:** bu uygulamalar, sunucu ve bu belgeler yapay zeka (Anthropic'in Claude'u)
+> yardımıyla yazıldı. Uygulamalar gerçek bir Nokia E6 üzerinde denenir.
 
 ## Uygulamalar
 
