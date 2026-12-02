@@ -1,0 +1,7 @@
+build/
+dist/
+test-ciktisi/
+araclar/jdk8*/
+araclar/*.jar
+araclar/*.pom
+araclar/sinif/

@@ -34,6 +34,12 @@ gerektirdiği tablonun son sütununda yazar.
 | **BelleMusic** | `apps/BelleMusic` | MIDPlay'in kullandığı s60tube müzik servisi için müzik çalar (YouTube Music, NhacCuaTui, Spotify, SoundCloud): keşfet, arama, listeler, favoriler, indirme, sıra, uyku zamanlayıcısı, kulaklık tuşları | kullanılmaz |
 | **BelleKitap** | `apps/BelleKitap` | EPUB ve TXT e-kitap okuyucu: temalar, yazı tipi, içindekiler, yer imleri, kaldığın yerden devam. Project Gutenberg (EPUB, birçok dil) ve Vikikaynak'tan ücretsiz kitap arama ve indirme | kullanılmaz |
 
+## Oyunlar
+
+| Oyun | Klasör | Ne |
+|---|---|---|
+| **DoTheJump** | `games/DoTheJump` | Java ME (MIDP 2.0) dikey zıplama oyunu: üç zorluk, kayan/bulut/kırık platformlar, yay, roket, kalkan, düşmanlar, gündüzden uzaya gökyüzü, tuş + dokunmatik + isteğe bağlı eğim, yan çevrilmiş oynama, Türkçe/İngilizce. `.jar` dosyası kurulur (SIS değil) |
+
 PC tarafı (Windows, .NET 4): **Belle Remote PC** (`pc/BelleRemotePC`, telefonun bağlandığı masaüstü).
 
 Her uygulamanın ekran görüntüleri: `screenshots/<Uygulama>/`.

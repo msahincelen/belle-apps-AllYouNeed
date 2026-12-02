@@ -33,6 +33,12 @@ Every app speaks **English and Turkish** (follows the phone language; switch in 
 | **BelleMusic** | `apps/BelleMusic` | Music player for the s60tube music service used by MIDPlay (YouTube Music, NhacCuaTui, Spotify, SoundCloud): discover, search, playlists, favourites, downloads, queue, sleep timer, headset keys | not used |
 | **BelleKitap** | `apps/BelleKitap` | E-book reader for EPUB and TXT: themes, fonts, table of contents, bookmarks, resume. Search and download free books from Project Gutenberg (EPUB, many languages) and Turkish Wikisource | not used |
 
+## Games
+
+| Game | Folder | What it is |
+|---|---|---|
+| **DoTheJump** | `games/DoTheJump` | Vertical jumping game in Java ME (MIDP 2.0): three difficulty levels, moving/cloud/broken platforms, springs, rockets, shields, enemies, day-to-space sky, keys + touch + optional tilt, rotated play, Turkish/English. Install the `.jar` (not a SIS) |
+
 PC side (Windows, .NET 4): **Belle Remote PC** (`pc/BelleRemotePC`, the desktop the phone connects to).
 
 Screenshots of each app: `screenshots/<App>/`.
