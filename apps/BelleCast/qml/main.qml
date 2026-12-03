@@ -10,7 +10,7 @@ Rectangle {
     width: 640
     height: 480
     color: bg
-    property string version: "0.3"
+    property string version: "0.4"
 
     // ---- Tema: koyu zemin, sekme basina pastel vurgu (Belle Files ile ayni yaklasim) ----
     //  [vurgu, basili, zemin, yuzey, secili, basili satir, aktif satir, hap, kutu, cizgi]
@@ -324,8 +324,8 @@ Rectangle {
         Row {
             id: sagDugmeler
             anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-            IconButton { visible: !!app.calan; icon: "prev"; tone: "w"; iconSize: 24; onClicked: app.kanalDegistir(-1) }
-            IconButton { visible: !!app.calan; icon: "next"; tone: "w"; iconSize: 24; onClicked: app.kanalDegistir(1) }
+            IconButton { visible: !!app.calan && !ekran.dar; icon: "prev"; tone: "w"; iconSize: 24; onClicked: app.kanalDegistir(-1) }
+            IconButton { visible: !!app.calan && !ekran.dar; icon: "next"; tone: "w"; iconSize: 24; onClicked: app.kanalDegistir(1) }
             Item {
                 visible: !!app.calan && app.calan.tur === "radyo"
                 width: visible ? 46 : 0; height: 52
@@ -338,7 +338,7 @@ Rectangle {
                 }
                 MouseArea { anchors.fill: parent; onClicked: app.kayitDegistir() }
             }
-            IconButton { icon: "clock"; tone: app.uykuBitis > 0 ? "a" : "w"; iconSize: 24; onClicked: { var dk = app.uykuBitis > 0 ? 0 : app.uykuVarsayilan; app.uykuKur(dk); } }
+            IconButton { visible: !ekran.dar; icon: "clock"; tone: app.uykuBitis > 0 ? "a" : "w"; iconSize: 24; onClicked: { var dk = app.uykuBitis > 0 ? 0 : app.uykuVarsayilan; app.uykuKur(dk); } }
             IconButton { icon: "more"; tone: "w"; iconSize: 24; onClicked: app.calarMenu() }
         }
         MouseArea { anchors { left: oynatBtn.right; right: sagDugmeler.left; top: parent.top; bottom: parent.bottom } onClicked: app.calarMenu() }
@@ -348,7 +348,7 @@ Rectangle {
     Rectangle {
         id: nav
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-        height: 44
+        height: ekran.dar ? 52 : 44
         color: app.surface
         Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top } height: 1; color: app.divider }
         Row {
@@ -364,19 +364,16 @@ Rectangle {
                     width: nav.width / 4
                     height: nav.height
                     property bool aktif: index === app.tab
+                    // dar ekranda (dokunmatik telefon dikey) simge ustte, yazi altta
                     Rectangle {
-                        anchors.centerIn: parent
-                        width: Math.min(parent.width - 8, icerik.width + 24)
-                        height: 32; radius: 16
+                        x: (parent.width - width) / 2; y: ekran.dar ? 3 : (parent.height - height) / 2
+                        width: ekran.dar ? 52 : Math.min(parent.width - 8, 22 + 5 + yz.paintedWidth + 24)
+                        height: ekran.dar ? 26 : 32; radius: height / 2
                         color: aktif ? app.renkler[index][7] : (nma.pressed ? app.pressed : "transparent")
                     }
-                    Row {
-                        id: icerik
-                        anchors.centerIn: parent
-                        spacing: 5
-                        Image { anchors.verticalCenter: parent.verticalCenter; width: 22; height: 22; smooth: true; source: "../images/" + modelData.i + (aktif ? "_a" : "_g") + ".png" }
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr(modelData.t); color: aktif ? app.renkler[index][0] : app.textPrimary; font.pixelSize: 14; font.bold: aktif }
-                    }
+                    Image { id: sm; x: ekran.dar ? (parent.width - 22) / 2 : (parent.width - 22 - 5 - yz.paintedWidth) / 2; y: ekran.dar ? 5 : (parent.height - 22) / 2; width: 22; height: 22; smooth: true; source: "../images/" + modelData.i + (aktif ? "_a" : "_g") + ".png" }
+                    Text { id: yz; visible: !ekran.dar; x: sm.x + 27; y: (parent.height - paintedHeight) / 2; text: qsTr(modelData.t); color: aktif ? app.renkler[index][0] : app.textPrimary; font.pixelSize: 14; font.bold: aktif }
+                    Text { visible: ekran.dar; x: 2; y: 31; width: parent.width - 4; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: yz.text; color: yz.color; font.pixelSize: 12; font.bold: aktif }
                     MouseArea { id: nma; anchors.fill: parent; onClicked: app.selectTab(index) }
                 }
             }

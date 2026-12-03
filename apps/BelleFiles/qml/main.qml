@@ -37,7 +37,7 @@ Rectangle {
     property color editorBg: "#0C1013"
     // Yazi boyutu (Ayarlar): duzenleyicide piksel, listelerde/menulerde oran olarak (19 = 1.0)
     property real yazi: Math.max(0.8, Math.min(1.7, fontSize / 19))
-    property string version: "1.6"           // Belle Files (E6Metin + dosya yoneticisi + Drive)
+    property string version: "1.7"           // Belle Files (E6Metin + dosya yoneticisi + Drive)
 
     // ---- Ayarlar ----
     property int fontSize: 19
@@ -965,8 +965,9 @@ Rectangle {
         anchors { left: parent.left; right: parent.right; top: parent.top; bottom: oynatici.top }
         BrowserPage { id: notesPage; anchors.fill: parent; visible: app.tab === 0; notesMode: true }
         // Dosyalar sekmesi: sol yari dosyalar, sag yari favoriler
-        BrowserPage { id: filesPage; anchors { left: parent.left; top: parent.top; bottom: parent.bottom } width: Math.round(parent.width / 2); visible: app.tab === 1; notesMode: false }
-        FavoriPanel { id: favPanel; anchors { left: filesPage.right; right: parent.right; top: parent.top; bottom: parent.bottom } visible: app.tab === 1 }
+        // dar ekranda (dokunmatik telefon dikey) dosyalar ustte, favoriler altta
+        BrowserPage { id: filesPage; anchors { left: parent.left; top: parent.top } width: ekran.dar ? parent.width : Math.round(parent.width / 2); height: ekran.dar ? Math.round(parent.height * 0.6) : parent.height; visible: app.tab === 1; notesMode: false }
+        FavoriPanel { id: favPanel; anchors { left: ekran.dar ? parent.left : filesPage.right; right: parent.right; top: ekran.dar ? filesPage.bottom : parent.top; bottom: parent.bottom } visible: app.tab === 1 }
         DrivePage { id: drivePage; anchors.fill: parent; visible: app.tab === 2; onSekme: app.stepTab(d); onYerelAc: app.akilliAc(yol) }
         RecentPage { id: recentPage; anchors.fill: parent; visible: app.tab === 3 }
         YedekPage { id: yedekPage; anchors.fill: parent; visible: app.tab === 4 }

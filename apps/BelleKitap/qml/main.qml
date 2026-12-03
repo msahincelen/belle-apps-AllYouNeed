@@ -7,7 +7,7 @@ Rectangle {
     width: 640
     height: 480
     color: bg
-    property string version: "0.3"
+    property string version: "0.4"
 
     // ---- Uygulama temasi (lila pastel) ----
     property color brand: "#C9A7EB"

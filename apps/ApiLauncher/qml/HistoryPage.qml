@@ -21,7 +21,7 @@ Rectangle {
     }
 
     function when(ms) {
-        var d = new Date(ms);
+        var d = new Date(Number(ms));   // veritabani metin dondurebilir
         var now = new Date();
         var pad = function (x) { return (x < 10 ? "0" : "") + x; };
         if (d.toDateString() === now.toDateString()) return qsTr("Bugün ") + pad(d.getHours()) + ":" + pad(d.getMinutes());

@@ -12,6 +12,7 @@
 #include <QtCore/QDateTime>
 #include <QtCore/QTextCodec>
 #include "dil.h"
+#include "ekran.h"
 #include "depo.h"
 #include "kitap.h"
 
@@ -60,6 +61,7 @@ int main(int argc, char *argv[])
     view.rootContext()->setContextProperty("depo", depo);
     view.rootContext()->setContextProperty(QString::fromLatin1("dil"), dil);
     QObject::connect(view.engine(), SIGNAL(quit()), &app, SLOT(quit()));
+    EkranDuzeni::kur(&view);   // QML'de ekran.dar / ekran.alcak (kutuphane/ekran)
     view.setSource(QUrl(QString::fromLatin1("qrc:/qml/main.qml")));
 #if defined(Q_OS_SYMBIAN)
     view.showFullScreen();

@@ -25,7 +25,7 @@
 #include <QtCore/QEventLoop>
 #include <QtCore/QTimer>
 
-static const char *KSurum = "1.3.4";
+static const char *KSurum = "1.4.0";
 
 Yardim::Yardim(QObject *parent) : QObject(parent), m_nam(0)   // ag yoneticisi yalnizca rapor gonderilirken kurulur (eski surumdeki gibi acilista ag yok)
 {

@@ -24,7 +24,7 @@ win32: CONFIG += console
 
 symbian {
     TARGET.UID3 = 0xE39CF23A
-    VERSION = 1.6.0
+    VERSION = 1.7.0
     # Yedekler: rehber (ReadUserData/WriteUserData + QtMobility contacts/versit), SMS (Symbian mesaj sunucusu)
     TARGET.CAPABILITY = NetworkServices ReadUserData WriteUserData
     MOBILITY += contacts versit
@@ -43,6 +43,7 @@ symbian {
 
 # Dil destegi (Turkce / English): kutuphane/dil
 include($$PWD/../kutuphane/dil/dil.pri)
+include($$PWD/../kutuphane/ekran/ekran.pri)   # ekran.dar / ekran.alcak: E6 640x480 ve dokunmatik Belle 360x640
 include($$PWD/../kutuphane/depo/depo.pri)   # depolama yeri (kurulum surucusu / kart / E / C)
 
 # Ortak sunucu adresi + HTTPS kok sertifikalari

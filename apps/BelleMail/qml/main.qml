@@ -190,12 +190,21 @@ Rectangle {
         width: parent.width
         height: 56
         color: app.brand
+        // dar ekranda (360) sekmeler sigmaz: yatay kaydirilir, Menu dugmesi sabit kalir
+        Flickable {
+            id: sekmeKaydir
+            anchors { left: parent.left; right: menuBtn.left; top: parent.top; bottom: parent.bottom }
+            contentWidth: sekmeler.width + 4
+            interactive: contentWidth > width
+            clip: true
         Row {
-            anchors { left: parent.left; leftMargin: 2; verticalCenter: parent.verticalCenter }
+            id: sekmeler
+            x: 2; anchors.verticalCenter: parent.verticalCenter
             Repeater {
-                model: [{ f: "inbox", t: qsTr("Gelen") }, { f: "starred", t: qsTr("Yıldızlı") }, { f: "sent", t: qsTr("Giden") }, { f: "all", t: qsTr("Tümü") }, { f: "*", t: qsTr("Klasörler") }]
+                model: ekran.dar ? [{ f: "inbox", t: qsTr("Gelen") }, { f: "starred", t: qsTr("Yıldızlı") }, { f: "sent", t: qsTr("Giden") }, { f: "*", t: qsTr("Klasörler") }]   // dar: "Tümü" Klasörler icinde
+                               : [{ f: "inbox", t: qsTr("Gelen") }, { f: "starred", t: qsTr("Yıldızlı") }, { f: "sent", t: qsTr("Giden") }, { f: "all", t: qsTr("Tümü") }, { f: "*", t: qsTr("Klasörler") }]
                 delegate: Item {
-                    width: tabRow.width + 20
+                    width: tabRow.width + (ekran.dar ? 14 : 20)
                     height: 56
                     property bool active: modelData.f === "*" ? (app.folder !== "inbox" && app.folder !== "starred" && app.folder !== "sent" && app.folder !== "all" && app.query === "")
                                                               : (app.folder === modelData.f && app.query === "")
@@ -203,7 +212,7 @@ Rectangle {
                         id: tabRow
                         anchors.centerIn: parent
                         spacing: 6
-                        Text { text: modelData.t; color: "#ffffff"; opacity: parent.parent.active ? 1 : 0.78; font.pixelSize: 19; font.bold: parent.parent.active; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: modelData.t; color: "#ffffff"; opacity: parent.parent.active ? 1 : 0.78; font.pixelSize: ekran.dar ? 16 : 19; font.bold: parent.parent.active; anchors.verticalCenter: parent.verticalCenter }
                         Rectangle {
                             visible: modelData.f === "inbox" && app.unseen > 0
                             anchors.verticalCenter: parent.verticalCenter
@@ -217,9 +226,11 @@ Rectangle {
                 }
             }
         }
+        }
         Btn {
+            id: menuBtn
             anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-            flat: true; text: qsTr("Menü")
+            flat: true; text: ekran.dar ? "⋮" : qsTr("Menü"); fontSize: ekran.dar ? 26 : 20
             onClicked: app.menuOpen = !app.menuOpen
         }
     }
@@ -481,7 +492,7 @@ Rectangle {
     MouseArea { anchors.fill: parent; visible: app.menuOpen; z: 140; onClicked: app.menuOpen = false }
     Rectangle {
         anchors { right: parent.right; top: topBar.bottom; rightMargin: 4 }
-        width: 380
+        width: Math.min(380, parent.width - 8)
         height: menuCol.height
         visible: app.menuOpen
         z: 141

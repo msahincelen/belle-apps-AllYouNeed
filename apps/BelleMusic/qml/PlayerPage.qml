@@ -154,6 +154,16 @@ Rectangle {
         }
     }
 
+    // Dar ekran (dokunmatik telefon dikey, 360x640): kapak ustte ortada, bilgi ve kontroller altinda
+    states: State {
+        name: "dar"; when: ekran.dar
+        AnchorChanges { target: bigCover; anchors.left: undefined; anchors.horizontalCenter: root.horizontalCenter }
+        PropertyChanges { target: bigCover; size: Math.max(120, Math.min(root.width - 80, root.height - topBar.height - 330)) }
+        AnchorChanges { target: panel; anchors.left: root.left; anchors.top: bigCover.bottom; anchors.bottom: root.bottom }
+        PropertyChanges { target: panel; anchors.leftMargin: 20; anchors.topMargin: 16; anchors.bottomMargin: 12 }
+        PropertyChanges { target: controls; spacing: 0 }
+    }
+
     // ---- Klavye ----
     Keys.onSpacePressed: player.toggle()
     Keys.onReturnPressed: player.toggle()

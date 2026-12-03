@@ -15,7 +15,7 @@ symbian {
     TARGET.CAPABILITY += NetworkServices
     TARGET.EPOCHEAPSIZE = 0x40000 0x4000000
     TARGET.EPOCSTACKSIZE = 0x14000
-    VERSION = 2.0.0
+    VERSION = 2.1.0
     ICON = BelleMail.svg
     DEPLOYMENT.display_name = BelleMail
     vendorinfo = "%{\"BelleMail\"}" ":\"BelleMail\""
@@ -34,6 +34,7 @@ include($$PWD/../kutuphane/ayna/ayna.pri)
 
 # Dil destegi (Turkce / English): kutuphane/dil
 include($$PWD/../kutuphane/dil/dil.pri)
+include($$PWD/../kutuphane/ekran/ekran.pri)   # ekran.dar / ekran.alcak: E6 640x480 ve dokunmatik Belle 360x640
 include($$PWD/../kutuphane/depo/depo.pri)   # depolama yeri (kurulum surucusu / kart / E / C)
 
 # Kok sertifikalar (TLS dogrulamasi icin; sunucu adresi artik kullanilmiyor)

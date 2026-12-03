@@ -107,7 +107,7 @@ Rectangle {
                 Text {
                     id: hintText
                     anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
-                    text: hint
+                    text: ekran.klavyesiz ? "" : hint   // dokunmatik telefonda klavye kisayolu yok
                     color: app.textSecondary
                     font.pixelSize: Math.round(14 * app.yazi)
                 }

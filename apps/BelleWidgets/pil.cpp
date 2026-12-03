@@ -1,6 +1,7 @@
 #include "pil.h"
 #include "pano.h"
 #include "dil.h"
+#include "ekran.h"
 
 #include <QtCore/QDir>
 #include <QtCore/QFile>
@@ -1106,6 +1107,7 @@ void Ekran::show()
         static Pano belPano; m_view->rootContext()->setContextProperty("pano", &belPano);   // Ctrl+V (kutuphane/pano)
         m_view->rootContext()->setContextProperty("ui", this);
     m_view->rootContext()->setContextProperty("dil", Dil::tek());
+        EkranDuzeni::kur(m_view);   // QML'de ekran.dar / ekran.alcak (kutuphane/ekran)
         m_view->setSource(QUrl("qrc:/qml/main.qml"));
     }
 #if defined(Q_OS_SYMBIAN)

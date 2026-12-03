@@ -2,6 +2,7 @@
 #include "pano.h"
 #include <QtGui/QApplication>
 #include "dil.h"
+#include "ekran.h"
 #include "depo.h"
 #include <QtDeclarative/QDeclarativeView>
 #include <QtDeclarative/QDeclarativeEngine>
@@ -67,6 +68,7 @@ int main(int argc, char *argv[])
     QObject::connect(view.engine(), SIGNAL(quit()), &app, SLOT(quit()));
 
     view.rootContext()->setContextProperty("dil", dil);
+    EkranDuzeni::kur(&view);   // QML'de ekran.dar / ekran.alcak (kutuphane/ekran)
     view.setSource(QUrl("qrc:/qml/main.qml"));
 
 #if defined(Q_OS_SYMBIAN)

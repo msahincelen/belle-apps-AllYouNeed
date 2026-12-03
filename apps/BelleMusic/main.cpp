@@ -1,6 +1,7 @@
 #include <QtGui/QApplication>
 #include "pano.h"
 #include "dil.h"
+#include "ekran.h"
 #include "depo.h"
 #include "ayna.h"
 #include <QtDeclarative/QDeclarativeView>
@@ -52,6 +53,7 @@ int main(int argc, char *argv[])
 #else
     view.rootContext()->setContextProperty("kisisel", QVariant(false));   // yayin: s60tube (E6Muzik ile ayni)
 #endif
+    EkranDuzeni::kur(&view);   // QML'de ekran.dar / ekran.alcak (kutuphane/ekran)
     view.setSource(QUrl("qrc:/qml/main.qml"));
 
 #if defined(Q_OS_SYMBIAN)

@@ -22,12 +22,12 @@ Rectangle {
     Text {
         id: titleText
         anchors { left: root.showBack ? backBtn.right : parent.left; leftMargin: root.showBack ? 2 : 16; verticalCenter: parent.verticalCenter }
-        width: Math.min(measure.paintedWidth + 2, Math.max(60, (actionRow.x - x) * 0.6))
+        width: Math.min(measure.paintedWidth + 2, Math.max(60, (actionRow.x - x) * (ekran.dar ? 1 : 0.6)))   // dar ekranda baslik once
         text: root.title; color: app.textPrimary; font.pixelSize: 22; font.bold: true; elide: Text.ElideRight
     }
     Text {
-        anchors { left: titleText.right; leftMargin: 10; right: actionRow.left; rightMargin: 6; baseline: titleText.baseline }
-        visible: root.subtitle !== ""
+        anchors { left: titleText.right; leftMargin: 10; right: actionRow.left; rightMargin: 6; verticalCenter: titleText.verticalCenter; verticalCenterOffset: 2 }   // baseline+elide Qt 4.x kayiyor
+        visible: root.subtitle !== "" && width > 40   // dar ekranda yer kalmazsa gizlenir
         text: root.subtitle; color: app.textSecondary; font.pixelSize: 15; elide: Text.ElideRight
     }
     Row {

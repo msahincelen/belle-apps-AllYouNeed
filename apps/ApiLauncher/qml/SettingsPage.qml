@@ -145,7 +145,7 @@ Rectangle {
                             Column {
                                 anchors.verticalCenter: parent.verticalCenter
                                 Text { text: modelData[1]; color: app.textPrimary; font.pixelSize: 21; font.bold: true }
-                                Text { text: qsTr("Anahtar: ") + modelData[3]; color: app.textSecondary; font.pixelSize: 14 }
+                                Text { width: cardCol.width - 48; wrapMode: Text.Wrap; text: qsTr("Anahtar: ") + modelData[3]; color: app.textSecondary; font.pixelSize: 14 }   // dar ekranda tasmasin
                             }
                         }
                         Row {

@@ -42,7 +42,53 @@ gerektirdiği tablonun son sütununda yazar.
 
 PC tarafı (Windows, .NET 4): **Belle Remote PC** (`pc/BelleRemotePC`, telefonun bağlandığı masaüstü).
 
-Her uygulamanın ekran görüntüleri: `screenshots/<Uygulama>/`.
+Ekran görüntüleri: `screenshots/<Uygulama>/` (şimdilik bir sonraki bölümdeki sekiz uygulama için).
+
+## Dokunmatik Belle telefonlar (360×640)
+
+Aralık 2026'dan beri sekiz uygulama, klavyesiz dokunmatik Belle telefonlara da uyum sağlıyor:
+**Nokia 700, 701, 603 ve 808** (360×640 dikey, yan çevrilince 640×360). Aynı SIS hem E6'da (640×480) hem bu
+telefonlarda çalışır: uygulama açılırken ekran boyutuna bakar ve düzenini ona göre seçer.
+
+| Uygulama | Sürüm |
+|---|---|
+| BelleMail | 2.1 |
+| BelleMusic | 2.1 |
+| Belle Files | 1.7 |
+| BelleWidgets | 1.7 (uygulama ekranları; ana ekran widget'ı değişmedi) |
+| ApiLauncher | 1.4 |
+| BelleCast | 0.4 |
+| BelleKitap | 0.4 |
+| BelleCeviri | 0.3 |
+
+Dar ekranda değişenler: alt çubukta simgenin altında kısa bir yazı çıkar, yan yana paneller alt alta geçer,
+uzun başlıklar tüm genişliği kullanır, klavye tuşlarından söz eden ipuçları gizlenir. Diğer uygulamalar
+hâlâ yalnızca E6 için tasarlandı.
+
+> ⚠️ **Henüz gerçek bir dokunmatik telefonda denenmedi.** Aşağıdaki görüntüler masaüstü **qmlviewer**'da
+> (Qt 4.8.1, telefondakiyle aynı QtQuick 1.1) **uydurma örnek verilerle** alındı (adlar, e-postalar ve adresler
+> `example.com`; haber kaynakları ve podcast'ler hayalî). Telefonunuzda bir terslik görürseniz lütfen
+> <https://msahincelen.xyz/hata/> adresinden bildirin.
+
+| | | | |
+|---|---|---|---|
+| <img src="screenshots/BelleMail/360x640_gelen.png" width="180" alt="BelleMail"> | <img src="screenshots/BelleMusic/360x640_calar.png" width="180" alt="BelleMusic"> | <img src="screenshots/BelleCast/360x640_radyo.png" width="180" alt="BelleCast"> | <img src="screenshots/BelleKitap/360x640_okuyucu.png" width="180" alt="BelleKitap"> |
+| BelleMail | BelleMusic | BelleCast | BelleKitap |
+| <img src="screenshots/BelleCeviri/360x640_sonuc.png" width="180" alt="BelleCeviri"> | <img src="screenshots/BelleFiles/360x640_dosyalar.png" width="180" alt="Belle Files"> | <img src="screenshots/ApiLauncher/360x640_sohbet.png" width="180" alt="ApiLauncher"> | <img src="screenshots/BelleWidgets/360x640_hava.png" width="180" alt="BelleWidgets"> |
+| BelleCeviri | Belle Files | ApiLauncher | BelleWidgets |
+
+Tüm ekranlar `screenshots/<Uygulama>/` altında üç boyutta: `360x640_*`, `640x360_*` ve `640x480_*` (E6).
+
+**Geliştiriciler için**
+- `apps/kutuphane/ekran/` — ortak yardımcı, QML'e `ekran` adıyla açılır: `ekran.dar` (genişlik < 480),
+  `ekran.alcak` (yükseklik < 420), `ekran.dikey`, `ekran.klavyesiz` (dar ya da alçak = klavyesiz dokunmatik
+  telefon), `ekran.boyut` (ör. `"360x640"`). `.pro` dosyasına `include($$PWD/../kutuphane/ekran/ekran.pri)`
+  ekleyin, `setSource`'tan önce `EkranDuzeni::kur(&view)` çağırın.
+- Dokunmatik düzeni E6'da denemek için `C:\Data\E6\ekran.ini` dosyasına `test=360x640` (ya da `test=640x360`)
+  yazın; uygulama o boyutta açılır ve ekrana sığacak şekilde ölçeklenir. Dosyayı silince normale döner.
+- `apps/kutuphane/qml_test_kabugu/` — görüntüleri üreten test kabuğu: `uret.py`, QML'in çağırdıklarına bakarak
+  uygulamanın C++ nesnelerinin taklitlerini üretir; örnek veriler ve sahneler `ornek/<Uygulama>.js` içinde.
+  Geliştiricinin VirtualBox kurulumuna bağlıdır; bkz. [README](apps/kutuphane/qml_test_kabugu/README.md).
 
 ## Gereklilikler
 
@@ -89,7 +135,9 @@ sorunlu uygulamaları işaretleyin, her birinin yanına ne yaptığınızı ve n
 ## Durum
 
 Kişisel proje; Belle Refresh (111.140.0058) yüklü Nokia E6-00'da geliştirilip denendi. Qt 4.7.4+ olan
-diğer Symbian^3/Anna/Belle telefonlarda da çalışması beklenir, ancak ekranlar 640×480 için tasarlandı.
+diğer Symbian^3/Anna/Belle telefonlarda da çalışması beklenir. Ekranların çoğu 640×480 için tasarlandı;
+[Dokunmatik Belle telefonlar](#dokunmatik-belle-telefonlar-360640) bölümündeki sekiz uygulama 360×640 / 640×360
+düzenine de uyar.
 
 Bu uygulamaların WhatsApp, Telegram, Google, YouTube, OpenAI, Anthropic, xAI ya da Nokia ile **resmi bir bağlantısı
 yoktur**. Resmi olmayan istemci kullanmak servislerin kullanım koşullarına aykırı olabilir; sorumluluk kullanıcıdadır.

@@ -62,3 +62,4 @@ Yeniden çevir ¦ Translate again
 yok ¦ none
 resmî olmayan yol ¦ unofficial
 ücretli ¦ paid
+\n\nSonuçlar burada, her servis ayrı kartta. Kopyala düğmesiyle kopyalanır. ¦ \n\nResults appear here, one card per service. Copy with the Copy button.

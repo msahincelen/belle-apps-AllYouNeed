@@ -38,7 +38,7 @@ symbian {
     MOBILITY += systeminfo
 
     TARGET.UID3 = $${TARGETUID3}
-    VERSION = 1.6.1
+    VERSION = 1.7.0
     # HSWidgetPlugin.dll'in yetkisiyle BIREBIR ayni olmali (yoksa DLL yuklenmez / widget calismaz)
     TARGET.CAPABILITY = NetworkServices
     INCLUDEPATH += /epoc32/include/platform/mw /epoc32/include/platform /epoc32/include/mw
@@ -67,6 +67,7 @@ include($$PWD/../kutuphane/ayna/ayna.pri)
 
 # Dil destegi (Turkce / English): kutuphane/dil
 include($$PWD/../kutuphane/dil/dil.pri)
+include($$PWD/../kutuphane/ekran/ekran.pri)   # ekran.dar / ekran.alcak: E6 640x480 ve dokunmatik Belle 360x640
 
 # Ortak pano yardimcisi (Ctrl+V: QML paste() E6da calismiyor)
 include($$PWD/../kutuphane/pano/pano.pri)

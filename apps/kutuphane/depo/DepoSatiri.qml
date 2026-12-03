@@ -27,18 +27,19 @@ Item {
     Rectangle {
         id: hap
         anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
-        width: Math.min(hapMetin.paintedWidth + 32, root.width * 0.55); height: 40; radius: 20
+        width: Math.min(olc.paintedWidth + 32, root.width * 0.55); height: 40; radius: 20
         color: "transparent"
         border.width: 2; border.color: root.vurgu
         Text {
             id: hapMetin
             anchors.centerIn: parent
-            width: Math.min(paintedWidth, root.width * 0.55 - 24)
+            width: Math.min(olc.paintedWidth, root.width * 0.55 - 24)   // kendi paintedWidth'ine baglanirsa 0'da kilitlenebiliyor
             elide: Text.ElideRight
             text: depo.ad(depo.secim)
             color: root.vurgu; font.pixelSize: root.boyut - 3; font.bold: true
         }
     }
+    Text { id: olc; visible: false; text: hapMetin.text; font.pixelSize: hapMetin.font.pixelSize; font.bold: true }
     MouseArea {
         anchors.fill: parent
         onClicked: { depo.sec(depo.sonraki()); root.degisti(); }

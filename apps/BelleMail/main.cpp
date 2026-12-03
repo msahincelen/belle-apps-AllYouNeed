@@ -14,6 +14,7 @@
 #include <QtDeclarative/QDeclarativeEngine>
 #include <QtDeclarative/QDeclarativeContext>
 #include "dil.h"
+#include "ekran.h"
 #include "depo.h"
 #include "ayna.h"
 #include "posta.h"
@@ -67,6 +68,7 @@ int main(int argc, char *argv[])
     view.viewport()->setAttribute(Qt::WA_OpaquePaintEvent);
     view.viewport()->setAttribute(Qt::WA_NoSystemBackground);
     QObject::connect(view.engine(), SIGNAL(quit()), &app, SLOT(quit()));
+    EkranDuzeni::kur(&view);   // QML'de ekran.dar / ekran.alcak (kutuphane/ekran)
     view.setSource(QUrl("qrc:/qml/main.qml"));
 
 #if defined(Q_OS_SYMBIAN)

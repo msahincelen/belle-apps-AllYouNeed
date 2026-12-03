@@ -173,9 +173,9 @@ Rectangle {
         busy: root.yukleniyor || root.yuzde >= 0
         IconButton { visible: kt.indiriyor; icon: "close"; tone: "w"; iconSize: 22; onClicked: kt.indirmeIptal() }
     }
-    Row {
+    Flow {   // dar ekranda (360) haplar iki satira kirilir
         id: haplar
-        anchors { left: parent.left; leftMargin: 10; top: header.bottom; topMargin: 6 }
+        anchors { left: parent.left; leftMargin: 10; right: parent.right; rightMargin: 10; top: header.bottom; topMargin: 6 }
         spacing: 8
         Hap { yazi: qsTr("Gutenberg (dünya, EPUB)"); secili: root.kaynak === "gutenberg"; onTiklandi: root.kaynakSec("gutenberg") }
         Hap { yazi: qsTr("Vikikaynak (Türkçe)"); secili: root.kaynak === "vikikaynak"; onTiklandi: root.kaynakSec("vikikaynak") }

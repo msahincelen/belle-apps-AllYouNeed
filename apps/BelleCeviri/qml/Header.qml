@@ -24,7 +24,7 @@ Rectangle {
     Text {
         id: titleText
         anchors { left: root.showBack ? backBtn.right : parent.left; leftMargin: root.showBack ? 2 : 16; verticalCenter: parent.verticalCenter }
-        width: Math.min(measure.paintedWidth + 2, (actionRow.x - x) * 0.62)
+        width: Math.min(measure.paintedWidth + 2, (actionRow.x - x) * (ekran.dar ? 1 : 0.62))   // dar ekranda baslik once
         text: root.title
         color: app.textPrimary
         font.pixelSize: Math.round(22 * Math.min(app.yazi, 1.3))
@@ -32,12 +32,12 @@ Rectangle {
         elide: Text.ElideRight
     }
     Text {
-        anchors { left: titleText.right; leftMargin: 10; right: actionRow.left; rightMargin: 8; baseline: titleText.baseline }
-        visible: root.subtitle !== ""
+        anchors { left: titleText.right; leftMargin: 10; right: actionRow.left; rightMargin: 8; verticalCenter: titleText.verticalCenter; verticalCenterOffset: 2 }   // baseline+elide Qt 4.x kayiyor
+        visible: root.subtitle !== "" && width > 40   // dar ekranda yer kalmazsa gizlenir
         text: root.subtitle
         color: app.textSecondary
         font.pixelSize: Math.round(15 * Math.min(app.yazi, 1.3))
-        elide: Text.ElideLeft
+        elide: ekran.dar ? Text.ElideRight : Text.ElideLeft
     }
     Row {
         id: actionRow

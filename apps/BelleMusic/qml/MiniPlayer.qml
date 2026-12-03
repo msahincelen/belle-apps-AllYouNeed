@@ -29,8 +29,8 @@ Rectangle {
     Row {
         id: btns
         anchors { right: parent.right; rightMargin: 2; verticalCenter: parent.verticalCenter }
-        IconButton { width: 50; height: 54; icon: root.t && app.favVersion >= 0 && app.isFav(root.t.key) ? "heart" : "heart_o"; tone: root.t && app.favVersion >= 0 && app.isFav(root.t.key) ? "a" : "w"; iconSize: 28; onClicked: if (root.t) { var on = !app.isFav(root.t.key); app.setFav(root.t, on); app.showToast(on ? qsTr("Favorilere eklendi") : qsTr("Favorilerden çıkarıldı")); } }
-        IconButton { width: 56; height: 54; icon: "prev"; iconSize: 36; onClicked: player.prev() }
+        IconButton { visible: !ekran.dar; width: 50; height: 54; icon: root.t && app.favVersion >= 0 && app.isFav(root.t.key) ? "heart" : "heart_o"; tone: root.t && app.favVersion >= 0 && app.isFav(root.t.key) ? "a" : "w"; iconSize: 28; onClicked: if (root.t) { var on = !app.isFav(root.t.key); app.setFav(root.t, on); app.showToast(on ? qsTr("Favorilere eklendi") : qsTr("Favorilerden çıkarıldı")); } }
+        IconButton { visible: !ekran.dar; width: 56; height: 54; icon: "prev"; iconSize: 36; onClicked: player.prev() }
         IconButton { width: 62; height: 54; icon: player.playing || player.loading ? "pause" : "play"; iconSize: 44; onClicked: player.toggle() }
         IconButton { width: 56; height: 54; icon: "next"; iconSize: 36; onClicked: player.next(true) }
     }

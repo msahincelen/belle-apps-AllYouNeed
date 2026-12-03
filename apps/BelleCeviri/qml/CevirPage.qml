@@ -154,7 +154,17 @@ Rectangle {
             }
         }
     }
-    Rectangle { anchors { left: sol.right; top: parent.top; bottom: parent.bottom } width: 1; color: app.divider }
+    Rectangle { id: ayirac; anchors { left: sol.right; top: parent.top; bottom: parent.bottom } width: 1; color: app.divider }
+
+    // Dar ekran (dokunmatik telefon, 360 genislik): yazi alani ustte, sonuc kartlari altta
+    states: State {
+        name: "dar"; when: ekran.dar
+        AnchorChanges { target: sol; anchors.right: root.right; anchors.bottom: undefined }
+        PropertyChanges { target: sol; height: Math.round(root.height * 0.42) }
+        AnchorChanges { target: ayirac; anchors.left: root.left; anchors.right: root.right; anchors.top: sol.bottom; anchors.bottom: undefined }
+        PropertyChanges { target: ayirac; height: 1 }
+        AnchorChanges { target: kartlar; anchors.left: root.left; anchors.top: ayirac.bottom }
+    }
 
     // ---- sag: sonuc kartlari ----
     ListModel { id: kartModel }
@@ -201,7 +211,7 @@ Rectangle {
             text: {
                 var n = app.surum, l = app.aktifler("ceviri"), a = [];
                 for (var i = 0; i < l.length; i++) a.push(l[i].ad);
-                return a.length ? qsTr("Açık servisler: ") + a.join(", ") + qsTr("\n\nSonuçlar burada, her servis ayrı kartta. Kopyala düğmesiyle ya da kartı seçip Enter ile kopyalanır.")
+                return a.length ? qsTr("Açık servisler: ") + a.join(", ") + (ekran.klavyesiz ? qsTr("\n\nSonuçlar burada, her servis ayrı kartta. Kopyala düğmesiyle kopyalanır.") : qsTr("\n\nSonuçlar burada, her servis ayrı kartta. Kopyala düğmesiyle ya da kartı seçip Enter ile kopyalanır."))
                                 : qsTr("Açık çeviri servisi yok.\nAyarlar > Servisler'den açın.");
             }
         }

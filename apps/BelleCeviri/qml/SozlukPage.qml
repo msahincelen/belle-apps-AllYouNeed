@@ -55,6 +55,7 @@ Rectangle {
         anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
         width: Math.round(parent.width * 0.40)
         Column {
+            id: solKolon
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10 }
             spacing: 10
             Text { text: qsTr("Sözlük"); color: app.brand; font.pixelSize: Math.round(20 * Math.min(app.yazi, 1.3)); font.bold: true }
@@ -78,6 +79,7 @@ Rectangle {
                 onTiklandi: root.llmAcik = !root.llmAcik
             }
             Text {
+                visible: !ekran.dar   // dar ekranda yer yok; sonuclar alanin altinda
                 width: parent.width
                 wrapMode: Text.Wrap
                 color: app.textSecondary
@@ -89,7 +91,17 @@ Rectangle {
             }
         }
     }
-    Rectangle { anchors { left: sol.right; top: parent.top; bottom: parent.bottom } width: 1; color: app.divider }
+    Rectangle { id: ayirac; anchors { left: sol.right; top: parent.top; bottom: parent.bottom } width: 1; color: app.divider }
+
+    // Dar ekran (dokunmatik telefon, 360 genislik): arama ustte, sonuc kartlari altta
+    states: State {
+        name: "dar"; when: ekran.dar
+        AnchorChanges { target: sol; anchors.right: root.right; anchors.bottom: undefined }
+        PropertyChanges { target: sol; height: solKolon.height + 20 }
+        AnchorChanges { target: ayirac; anchors.left: root.left; anchors.right: root.right; anchors.top: sol.bottom; anchors.bottom: undefined }
+        PropertyChanges { target: ayirac; height: 1 }
+        AnchorChanges { target: kartlar; anchors.left: root.left; anchors.top: ayirac.bottom }
+    }
     ListModel { id: km }
     ListView {
         id: kartlar

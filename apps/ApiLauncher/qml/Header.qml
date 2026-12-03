@@ -47,10 +47,11 @@ Rectangle {
             right: actionRow.left; rightMargin: 8
             top: parent.top; bottom: parent.bottom
         }
+        Text { id: olc; visible: false; text: root.title; font.pixelSize: titleText.font.pixelSize; font.bold: true }
         Text {
             id: titleText
             anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-            width: Math.min(paintedWidth, parent.width * 0.6)
+            width: Math.min(olc.paintedWidth + 2, parent.width * (ekran.dar ? 1 : 0.6))   // kendi paintedWidth'ine baglanirsa 0'da kilitlenebiliyor; dar ekranda baslik once
             text: root.title
             color: root.brandTitle ? app.brand : app.textPrimary
             font.pixelSize: root.brandTitle ? 24 : 22
@@ -58,8 +59,8 @@ Rectangle {
             elide: Text.ElideRight
         }
         Text {
-            anchors { left: titleText.right; leftMargin: 10; right: parent.right; baseline: titleText.baseline }
-            visible: root.subtitle !== ""
+            anchors { left: titleText.right; leftMargin: 10; right: parent.right; verticalCenter: titleText.verticalCenter; verticalCenterOffset: 2 }
+            visible: root.subtitle !== "" && width > 40   // dar ekranda yer kalmazsa gizlenir
             text: root.subtitle
             color: app.textSecondary
             font.pixelSize: 16

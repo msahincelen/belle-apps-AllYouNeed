@@ -39,7 +39,7 @@ Rectangle {
             ekle("indir", qsTr("Drive'dan indirilenler"), drive.downloadDir, "sdkart");
             ekle("lang", "Dil / Language", ((dil.secim === "auto" ? dil.kod : dil.secim) === "en" ? "English" : "Türkçe") + (dil.yenidenBaslat ? " ↻" : ""), "font");
             ekle("depo", qsTr("Depolama yeri"), depo.ad(depo.secim) + (depo.yenidenBaslat ? " ↻" : ""), "sdkart");
-            ekle("help", qsTr("Klavye kısayolları"), "H", "key");
+            if (!ekran.klavyesiz) ekle("help", qsTr("Klavye kısayolları"), "H", "key");   // dokunmatik telefonda klavye yok
             ekle("log", qsTr("Günlüğü göster"), "", "lines");
             ekle("about", qsTr("Hakkında"), qsTr("Belle Files ") + app.version, "info");
             ekle("quit", qsTr("Çıkış"), qsTr("Ctrl+Q"), "quit");

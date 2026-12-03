@@ -61,8 +61,8 @@ Rectangle {
         rows.append({ k: "lang", label: "Dil / Language", value: (dil.secim === "auto" ? dil.kod : dil.secim) === "en" ? "English" : "Türkçe" });
         rows.append({ k: "how", label: qsTr("Ana ekrana nasıl eklenir?"), value: "" });
         rows.append({ k: "log", label: qsTr("Günlük"), value: "" });
-        rows.append({ k: "bg", label: qsTr("Arka plana al"), value: qsTr("Esc") });
-        rows.append({ k: "quit", label: qsTr("Kapat (widget durur)"), value: qsTr("Ctrl+Q") });
+        rows.append({ k: "bg", label: qsTr("Arka plana al"), value: ekran.klavyesiz ? "" : qsTr("Esc") });   // dokunmatik telefonda klavye yok
+        rows.append({ k: "quit", label: qsTr("Kapat (widget durur)"), value: ekran.klavyesiz ? "" : qsTr("Ctrl+Q") });
         setList.currentIndex = Math.max(0, Math.min(keep, rows.count - 1));
     }
     Connections { target: pil; onSettingsChanged: app.buildRows(); onWidgetChanged: app.buildRows(); onWeatherChanged: app.buildRows() }
@@ -221,7 +221,7 @@ Rectangle {
 
             // ---- Hava ----
             Rectangle {
-                width: cardCol.width; height: 132; radius: 12
+                width: cardCol.width; height: ekran.dar ? 150 : 132; radius: 12   // dar ekranda tahmin satiri alta sigsin
                 color: hMa.pressed ? app.highlight : app.surface
                 border.width: app.sel === 0 ? 2 : 0; border.color: app.accent
                 Loader { id: hIcon; x: 14; y: 14; sourceComponent: wIconComp; onLoaded: item.s = 64 }
@@ -236,7 +236,7 @@ Rectangle {
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
                             Text { text: pil.weatherText; color: app.textPrimary; font.pixelSize: 15 }
-                            Text { visible: pil.forecast.length > 0; text: pil.forecast.length > 0 ? qsTr("En yüksek ") + app.deg(pil.forecast[0].max) + qsTr(" • en düşük ") + app.deg(pil.forecast[0].min) : ""; color: app.textSecondary; font.pixelSize: 13 }
+                            Text { visible: pil.forecast.length > 0 && !ekran.dar; text: pil.forecast.length > 0 ? qsTr("En yüksek ") + app.deg(pil.forecast[0].max) + qsTr(" • en düşük ") + app.deg(pil.forecast[0].min) : ""; color: app.textSecondary; font.pixelSize: 13 }
                         }
                     }
                     Text { text: pil.weatherStatus + (pil.weatherUpdated !== "" ? (pil.weatherStatus !== "" ? " • " : "") + pil.weatherUpdated : ""); color: app.textSecondary; font.pixelSize: 12; width: parent.width; elide: Text.ElideRight }
@@ -252,7 +252,7 @@ Rectangle {
                         }
                     }
                 }
-                Text { anchors { right: parent.right; top: parent.top; margins: 10 } text: qsTr("Ayrıntı ›"); color: app.accent; font.pixelSize: 13 }
+                Text { visible: !ekran.dar; anchors { right: parent.right; top: parent.top; margins: 10 } text: qsTr("Ayrıntı ›"); color: app.accent; font.pixelSize: 13 }   // dokunmatikte kart zaten dokunulur
                 MouseArea { id: hMa; anchors.fill: parent; onClicked: { app.sel = 0; app.open("hava"); } }
             }
 
@@ -292,7 +292,7 @@ Rectangle {
                         }
                     }
                 }
-                Text { anchors { right: parent.right; top: parent.top; margins: 10 } text: qsTr("Ayrıntı ›"); color: app.accent; font.pixelSize: 13 }
+                Text { visible: !ekran.dar; anchors { right: parent.right; top: parent.top; margins: 10 } text: qsTr("Ayrıntı ›"); color: app.accent; font.pixelSize: 13 }
                 MouseArea { id: pMa; anchors.fill: parent; onClicked: { app.sel = 1; app.open("pil"); } }
             }
 
@@ -364,13 +364,14 @@ Rectangle {
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
                             Text { text: pil.weatherText; color: app.textPrimary; font.pixelSize: 17 }
-                            Text { text: qsTr("Rüzgâr ") + Math.round(pil.wind) + qsTr(" km/sa") + (pil.forecast.length > 0 && pil.forecast[0].sunrise !== "" ? qsTr(" • gün doğumu ") + pil.forecast[0].sunrise + qsTr(", batımı ") + pil.forecast[0].sunset : ""); color: app.textSecondary; font.pixelSize: 13 }
+                            Text { width: Math.max(150, havaCol.width - 190); wrapMode: Text.Wrap; text: qsTr("Rüzgâr ") + Math.round(pil.wind) + qsTr(" km/sa") + (pil.forecast.length > 0 && pil.forecast[0].sunrise !== "" ? qsTr(" • gün doğumu ") + pil.forecast[0].sunrise + qsTr(", batımı ") + pil.forecast[0].sunset : ""); color: app.textSecondary; font.pixelSize: 13 }
                             Text { text: pil.weatherStatus + (pil.weatherUpdated !== "" ? (pil.weatherStatus !== "" ? " • " : "") + pil.weatherUpdated : ""); color: app.textSecondary; font.pixelSize: 12 }
                         }
                     }
                 }
             }
-            Row {
+            Flow {   // dar ekranda (360) dugmeler alt alta gecer
+                width: parent.width
                 spacing: 10
                 Rectangle { width: 210; height: 40; radius: 20; color: wr.pressed ? "#3A8FB8" : app.accent
                     Text { anchors.centerIn: parent; text: qsTr("Yenile (şehri yeniden ara)"); color: "#101418"; font.pixelSize: 14; font.bold: true }
@@ -417,8 +418,9 @@ Rectangle {
                         Loader { x: 78; anchors.verticalCenter: parent.verticalCenter; sourceComponent: wIconComp; onLoaded: { item.s = 34; item.code = modelData.code; } }
                         Column {
                             x: 122; anchors.verticalCenter: parent.verticalCenter
-                            Text { text: modelData.desc; color: app.textPrimary; font.pixelSize: 14 }
-                            Text { text: (modelData.rain >= 0 ? qsTr("Yağış %") + modelData.rain : "") + (modelData.wind >= 0 ? qsTr("  •  rüzgâr ") + Math.round(modelData.wind) + qsTr(" km/sa") : ""); color: app.textSecondary; font.pixelSize: 12 }
+                            width: parent.width - 122 - 96   // sagdaki sicakliklarla cakismasin
+                            Text { width: parent.width; elide: Text.ElideRight; text: modelData.desc; color: app.textPrimary; font.pixelSize: 14 }
+                            Text { width: parent.width; elide: Text.ElideRight; text: (modelData.rain >= 0 ? qsTr("Yağış %") + modelData.rain : "") + (modelData.wind >= 0 ? qsTr("  •  rüzgâr ") + Math.round(modelData.wind) + qsTr(" km/sa") : ""); color: app.textSecondary; font.pixelSize: 12 }
                         }
                         Text { anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter } text: app.deg(modelData.max) + "  /  " + app.deg(modelData.min); color: app.textPrimary; font.pixelSize: 17 }
                     }
@@ -512,7 +514,8 @@ Rectangle {
                     }
                 }
             }
-            Row {
+            Flow {   // dar ekranda (360) dugmeler alt alta gecer
+                width: parent.width
                 spacing: 10
                 Rectangle { width: 180; height: 40; radius: 20; color: ws.pressed ? app.highlight : app.surface2
                     Text { anchors.centerIn: parent; text: pil.style === "wide" ? qsTr("Yüzde + 2 satıra geç") : qsTr("Geniş çizime geç"); color: app.textPrimary; font.pixelSize: 14 }

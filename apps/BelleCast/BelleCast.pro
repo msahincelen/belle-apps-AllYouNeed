@@ -20,7 +20,7 @@ symbian {
     LIBS += -lremconcoreapi -lremconinterfacebase
     TARGET.EPOCHEAPSIZE = 0x40000 0x4000000
     TARGET.EPOCSTACKSIZE = 0x14000
-    VERSION = 0.3.0
+    VERSION = 0.4.0
     ICON = BelleCast.svg
     DEPLOYMENT.display_name = BelleCast
     vendorinfo = "%{\"BelleCast\"}" ":\"BelleCast\""
@@ -30,6 +30,7 @@ symbian {
 
 # Dil destegi (Turkce / English): kutuphane/dil
 include($$PWD/../kutuphane/dil/dil.pri)
+include($$PWD/../kutuphane/ekran/ekran.pri)   # ekran.dar / ekran.alcak: E6 640x480 ve dokunmatik Belle 360x640
 include($$PWD/../kutuphane/depo/depo.pri)   # depolama yeri (kurulum surucusu / kart / E / C)
 
 # Ortak pano yardimcisi (Ctrl+V: QML paste() E6da calismiyor)

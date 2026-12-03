@@ -629,7 +629,7 @@ Rectangle {
         }
         Text {
             anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
-            text: (root.readOnly ? qsTr("SALT OKUNUR  •  ") : "") + root.encoding + (root.bom ? "+BOM" : "") + "  •  " + root.eol.toUpperCase() + qsTr("  •  Menü: orta tuş")
+            text: (root.readOnly ? qsTr("SALT OKUNUR  •  ") : "") + root.encoding + (root.bom ? "+BOM" : "") + "  •  " + root.eol.toUpperCase() + (ekran.klavyesiz ? "" : qsTr("  •  Menü: orta tuş"))   // dokunmatik telefonda orta tus yok
             color: root.readOnly ? app.brand : app.textSecondary
             font.pixelSize: 14
         }

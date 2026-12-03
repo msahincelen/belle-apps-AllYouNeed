@@ -19,7 +19,7 @@ Rectangle {
         id: header
         anchors { left: parent.left; right: parent.right; top: parent.top }
         title: qsTr("Ayarlar")
-        subtitle: qsTr("E6Müzik 1.1")
+        subtitle: "BelleMusic 2.1"
     }
     Flickable {
         id: flick

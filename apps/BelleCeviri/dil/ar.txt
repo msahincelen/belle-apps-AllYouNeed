@@ -1,0 +1,6 @@
+# BelleCeviri - Arabic (araclar/dil_cikar.ps1 ile uretilir, elle duzenlemeyin)
+Ara	بحث
+Günlüğü göster	عرض السجل
+Kopyala	نسخ
+Otomatik	تلقائي
+Vazgeç	إلغاء

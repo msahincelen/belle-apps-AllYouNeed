@@ -46,10 +46,28 @@ Telefon uygulamaları C++ nesnelerini QML'e verir (BelleVideo'da `lib`, `keys`, 
 - **Dikkat:** bir özellik ekleyince QML onun `xxxChanged` sinyalini kendisi üretir. Aynı adlı sinyali ayrıca yazarsan "duplicate signal" hatası alırsın. `scanning` özelliği ile `scanningChanged` sinyali bu yüzden çakışmıştı.
 - Uygulama kendi QML türü kaydediyorsa (`qmlRegisterType`), o modül için `qmldir` dosyası ve taklit bir `.qml` ekle.
 
+## Otomatik ekran testi (`uret.py` + `ekran_test.py`)
+
+Aralık 2026'da dokunmatik Belle telefonlar (360×640 / 640×360) için eklendi. Taklitleri elle yazmak gerekmez:
+
+- `python uret.py <Uygulama>` — `main.cpp`'deki `setContextProperty` adlarını bulur. QML/JS'te `ad.uye(` diye
+  çağrılan her üyeyi işlev, `ad.uye` diye okunanı özellik yapar ve her boyut × sahne için bir `.qml` yazar.
+  Varsayılan boyutlar 360x640, 640x360 ve 640x480; `QTEST_BOYUT=360x640,640x360` ile seçilebilir.
+- `ornek/<Uygulama>.js` — örnek veri ve sahneler: `var sahneler = [...]`, `function sahne(app, ad)`,
+  `function islev(nesne, uye, args)` ve `function ozellik(nesne, uye)` (undefined dönerse varsayılan kullanılır).
+  Sahnenin yayacağı sinyaller `// EK <nesne>: <qml satırı>` biçiminde eklenir.
+- `python ekran_test.py <Uygulama>` — VM'de `izle.bat` çalışırken her sahneyi açar, VirtualBox ile ekran görüntüsü
+  alır ve qmlviewer penceresini kırpar. Bir sahne hata verirse görüntüde kırmızı "SAHNE HATASI" yazısı çıkar.
+- `Audio.X` / `Video.X` enum'ları kopyada sayılarla değiştirilir.
+- Bu kabuk qmlviewer 4.8.1 kullanır: 4.7.4, qsTr yazılarındaki Türkçe harfleri bozuyor (QtQuick 1.1 aynı).
+- Yollar (`D:\WM\paylasim`, VM adı `win7`, `Z:` paylaşımı) geliştiricinin kurulumuna göredir;
+  başka bir makinede `uret.py` içindeki `HEDEF` ve `ekran_test.py` içindeki VM adı değiştirilmelidir.
+
 ## Sınırlar
 
 - Gerçek oynatma, ağ, dosya sistemi, ses tuşları ve Symbian'a özgü davranışlar test edilmez. Bunlar için telefon gerekir.
-- `Audio.Loaded` gibi enum değerleri taklitte tanımsızdır, o satırlar sessizce çalışmaz.
+- Elle yazılan `Harness.qml`'de `Audio.Loaded` gibi enum değerleri tanımsızdır, o satırlar sessizce çalışmaz
+  (otomatik testte `uret.py` bunları sayıya çevirir).
 - VM'de bazen fare girişi takılıyor (tıklamalar konuğa gitmiyor). Klavye çalışır:
   - VM ekranının gri kenarına tıkla.
   - Gerekirse Ctrl+Alt+Del için sağ Ctrl + Delete'e bas, sonra Esc.

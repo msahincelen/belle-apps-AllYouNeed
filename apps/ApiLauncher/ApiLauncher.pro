@@ -14,7 +14,7 @@ OTHER_FILES += qml/*.qml qml/*.js
 
 symbian {
     TARGET.UID3 = 0xE39CF228
-    VERSION = 1.3.4
+    VERSION = 1.4.0
     TARGET.CAPABILITY += NetworkServices
     TARGET.EPOCHEAPSIZE = 0x40000 0x4000000
     TARGET.EPOCSTACKSIZE = 0x14000
@@ -32,6 +32,7 @@ include($$PWD/../kutuphane/ayna/ayna.pri)
 
 # Dil destegi (Turkce / English): kutuphane/dil
 include($$PWD/../kutuphane/dil/dil.pri)
+include($$PWD/../kutuphane/ekran/ekran.pri)   # ekran.dar / ekran.alcak: E6 640x480 ve dokunmatik Belle 360x640
 include($$PWD/../kutuphane/depo/depo.pri)   # depolama yeri (kurulum surucusu / kart / E / C)
 
 # Ortak sunucu adresi + HTTPS kok sertifikalari

@@ -41,7 +41,53 @@ Every app speaks **English and Turkish** (follows the phone language; switch in 
 
 PC side (Windows, .NET 4): **Belle Remote PC** (`pc/BelleRemotePC`, the desktop the phone connects to).
 
-Screenshots of each app: `screenshots/<App>/`.
+Screenshots: `screenshots/<App>/` (currently for the eight apps listed in the next section).
+
+## Touch Belle phones (360×640)
+
+Since December 2026, eight apps also lay themselves out for the touch-only Belle phones — **Nokia 700, 701, 603
+and 808** (360×640 portrait, 640×360 when turned sideways). The same SIS works on the E6 (640×480) and on
+these phones: the app reads the screen size when it opens and picks its layout.
+
+| App | Version |
+|---|---|
+| BelleMail | 2.1 |
+| BelleMusic | 2.1 |
+| Belle Files | 1.7 |
+| BelleWidgets | 1.7 (app screens; the home-screen widget is unchanged) |
+| ApiLauncher | 1.4 |
+| BelleCast | 0.4 |
+| BelleKitap | 0.4 |
+| BelleCeviri | 0.3 |
+
+What changes on a narrow screen: the bottom bar shows an icon with a short label under it, side-by-side
+panels move one under the other, long titles get the full width, and hints that mention keyboard keys are
+hidden. The other apps still target the E6 only.
+
+> ⚠️ **Not tested on a real touch phone yet.** The screenshots below come from the desktop **qmlviewer**
+> (Qt 4.8.1, same QtQuick 1.1 as the phone) with **made-up sample data** (names, mails and addresses use
+> `example.com`; news outlets and podcasts are fictional). If something looks wrong on your phone,
+> please report it at <https://msahincelen.xyz/hata/>.
+
+| | | | |
+|---|---|---|---|
+| <img src="screenshots/BelleMail/360x640_gelen.png" width="180" alt="BelleMail"> | <img src="screenshots/BelleMusic/360x640_calar.png" width="180" alt="BelleMusic"> | <img src="screenshots/BelleCast/360x640_radyo.png" width="180" alt="BelleCast"> | <img src="screenshots/BelleKitap/360x640_okuyucu.png" width="180" alt="BelleKitap"> |
+| BelleMail | BelleMusic | BelleCast | BelleKitap |
+| <img src="screenshots/BelleCeviri/360x640_sonuc.png" width="180" alt="BelleCeviri"> | <img src="screenshots/BelleFiles/360x640_dosyalar.png" width="180" alt="Belle Files"> | <img src="screenshots/ApiLauncher/360x640_sohbet.png" width="180" alt="ApiLauncher"> | <img src="screenshots/BelleWidgets/360x640_hava.png" width="180" alt="BelleWidgets"> |
+| BelleCeviri | Belle Files | ApiLauncher | BelleWidgets |
+
+Every screen is in `screenshots/<App>/` at three sizes: `360x640_*`, `640x360_*` and `640x480_*` (E6).
+
+**For developers**
+- `apps/kutuphane/ekran/` — shared helper, exposed to QML as `ekran`: `ekran.dar` (width < 480),
+  `ekran.alcak` (height < 420), `ekran.dikey`, `ekran.klavyesiz` (narrow or low = touch phone, no keyboard),
+  `ekran.boyut` (e.g. `"360x640"`). Add `include($$PWD/../kutuphane/ekran/ekran.pri)` to the `.pro` file and call
+  `EkranDuzeni::kur(&view)` before `setSource`.
+- Try the touch layout on an E6: put `test=360x640` (or `test=640x360`) in `C:\Data\E6\ekran.ini`; the
+  app opens at that size, scaled to fit the screen. Delete the file to go back.
+- `apps/kutuphane/qml_test_kabugu/` — the test harness behind the screenshots: `uret.py` builds stand-ins for
+  the app's C++ objects from what the QML calls, and `ornek/<App>.js` holds the sample data and scenes.
+  It is tied to the author's VirtualBox setup; see its [README](apps/kutuphane/qml_test_kabugu/README.md).
 
 ## Requirements
 
@@ -93,7 +139,8 @@ the apps that have a problem, write what you did and what happened next to each 
 ## Status
 
 Personal project, developed and tested on a Nokia E6-00 with Belle Refresh (111.140.0058). Other
-Symbian^3/Anna/Belle phones with Qt 4.7.4+ should work, but the layouts target 640×480.
+Symbian^3/Anna/Belle phones with Qt 4.7.4+ should work. Most layouts target 640×480; the eight apps in
+[Touch Belle phones](#touch-belle-phones-360640) also lay out for 360×640 / 640×360.
 
 These apps are **not affiliated** with WhatsApp, Telegram, Google, YouTube, OpenAI, Anthropic, xAI or Nokia.
 Using unofficial clients may violate a service's terms; use at your own risk.

@@ -98,7 +98,7 @@ Rectangle {
         width: parent.width
         height: 56
         color: app.brand
-        Btn { id: backBtn; flat: true; text: qsTr("‹ Geri"); anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter } onClicked: page.close() }
+        Btn { id: backBtn; flat: true; text: ekran.dar ? "‹" : qsTr("‹ Geri"); anchors { left: parent.left; leftMargin: 4; verticalCenter: parent.verticalCenter } onClicked: page.close() }
         Row {
             anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
             spacing: 2
@@ -247,7 +247,7 @@ Rectangle {
             anchors.centerIn: parent
             spacing: 10
             Btn { text: qsTr("↩ Yanıtla"); primary: true; onClicked: compose.open("re", page.folder, page.uid) }
-            Btn { text: qsTr("Tümünü yanıtla"); onClicked: compose.open("all", page.folder, page.uid) }
+            Btn { text: ekran.dar ? qsTr("Tümü") : qsTr("Tümünü yanıtla"); onClicked: compose.open("all", page.folder, page.uid) }
             Btn { text: qsTr("İlet ↪"); onClicked: compose.open("fw", page.folder, page.uid) }
         }
     }
